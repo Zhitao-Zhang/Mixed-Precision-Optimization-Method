@@ -56,7 +56,7 @@ __global__ void gather_halo_yz(data_t *model, data_t *right_halo, size_t x, int 
 
 	int iy = threadIdx.y + blockIdx.y * blockDim.y;
 	int iz = threadIdx.z + blockIdx.z * blockDim.z;
-	//model濞戞挸锕�?▓鎲僨fset
+	//model瞈��賊�儮?��狄set
 	int base_offset = x;
 	int halo_offset = iy + iz * local_y;
 	int model_offset = (iz + part * local_z) * local_x * local_y + iy * local_x + base_offset;
@@ -68,7 +68,7 @@ __global__ void gather_halo_xz(data_t *model, data_t *front_halo, size_t y, int 
 
 	int ix = threadIdx.x + blockIdx.x * blockDim.x;
 	int iz = threadIdx.z + blockIdx.z * blockDim.z;
-	//model濞戞挸锕�?▓鎲僨fset
+	//model瞈��賊�儮?��狄set
 	int base_offset = y * local_x;
 	int halo_offset = iz * local_x  + ix;
 	int model_offset = (iz + part * local_z) * local_x * local_y + ix + base_offset;
@@ -79,8 +79,8 @@ __global__ void gather_halo_xy(data_t *model, data_t *up_halo, size_t z, int par
 
 	int ix = threadIdx.x + blockIdx.x * blockDim.x;
 	int iy = threadIdx.y + blockIdx.y * blockDim.y;
-	//model濞戞挸锕�?▓鎲僨fset
-	//local_x闁圭?娲ㄥ▓鎴�?及椤栨碍�???☉鎾?亾濞戞挾灏爌i閺夆晜绋撻埢鍏肩▔閻′線�???悷鐗堝€婚柣銊ュ?閵囧洨浜歌箛瀣у亾閿燂�??
+	//model瞈��賊�儮?��狄set
+	//local_x�?憡脯�儮?�中�函�嚙???�?鈭暹����i�箏����餃���脩�嚙???�琿��憍�?�萄瘣冽�甇���瑣�輻�嚙??
 	int base_offset = local_x * local_y * (z + part * local_z);
 	int halo_offset = ix + iy * local_x;
 	int model_offset = base_offset + halo_offset;
@@ -93,7 +93,7 @@ __global__ void scatter_halo_yz(data_t *model, data_t *right_halo, size_t x, int
 	int iy = threadIdx.y + blockIdx.y * blockDim.y;
 	int iz = threadIdx.z + blockIdx.z * blockDim.z;
 
-	//model濞戞挸锕�?▓鎲僨fset
+	//model瞈��賊�儮?��狄set
 	int base_offset = x;
 	int halo_offset = iy + iz * local_y;
 	int model_offset = (iz + part * local_z) * local_x * local_y + iy * local_x + base_offset;
@@ -106,7 +106,7 @@ __global__ void scatter_halo_xz(data_t *model, data_t *front_halo, size_t y, int
 	int ix = threadIdx.x + blockIdx.x * blockDim.x;
 	int iz = threadIdx.z + blockIdx.z * blockDim.z;
 
-	//model濞戞挸锕�?▓鎲僨fset
+	//model瞈��賊�儮?��狄set
 	int base_offset = y * local_x;
 
 	int halo_offset = iz * local_x  + ix;
@@ -160,12 +160,12 @@ __global__ void FD_Vtop(data_t* vux, data_t* vuy, data_t* vuz,
 	int iy = threadIdx.y + blockIdx.y * blockDim.y;
 	int iz = threadIdx.z + blockIdx.z * blockDim.z;
 	int offset = ix + iy * nxt + (iz + partIndex * nzt) * nxt * nyt;
-	int offset_b = ix + iy * nxt + ((iz + partIndex * nzt) - 1) * nxt * nyt;//婵炴埊鎷??
-	int offset_r = ix + 1 + iy * nxt + (iz + partIndex * nzt) * nxt * nyt;//闂侀潻鎷??
-	int offset_h = ix + (iy - 1) * nxt + (iz + partIndex * nzt) * nxt * nyt;//闂侀潻鎷??
-	int offset_q = ix + (iy + 1) * nxt + (iz + partIndex * nzt) * nxt * nyt;//闂侀潻鎷??
-	int offset_l = ix - 1 + iy * nxt + (iz + partIndex * nzt) * nxt * nyt;//閻庣櫢鎷??
-	int offset_u = ix + iy * nxt + (1 + (iz + partIndex * nzt)) * nxt * nyt;//婵炴埊鎷??
+	int offset_b = ix + iy * nxt + ((iz + partIndex * nzt) - 1) * nxt * nyt;//憍萇�??
+	int offset_r = ix + 1 + iy * nxt + (iz + partIndex * nzt) * nxt * nyt;//��瞏駁??
+	int offset_h = ix + (iy - 1) * nxt + (iz + partIndex * nzt) * nxt * nyt;//��瞏駁??
+	int offset_q = ix + (iy + 1) * nxt + (iz + partIndex * nzt) * nxt * nyt;//��瞏駁??
+	int offset_l = ix - 1 + iy * nxt + (iz + partIndex * nzt) * nxt * nyt;//�餃漆瑹ａ??
+	int offset_u = ix + iy * nxt + (1 + (iz + partIndex * nzt)) * nxt * nyt;//憍萇�??
 
 	if(ix > 0 && iy > 0 && iz >= 0 && ix < (nxt - 1) && iy < (nyt - 1) && iz < (nzt - 1))
 	{
@@ -217,7 +217,7 @@ __global__ void FD_Vtop(data_t* vux, data_t* vuy, data_t* vuz,
 
 		vwx[offset] = d_Cvwp1 * (float)VelocityWParameter1x[offset] * (float)vwx[offset] - d_Cvwp2 * (float)VelocityWParameter2x[offset] * (x1 + x2 + x3) - d_Cvwp3 * (float)VelocityWParameter3x[offset] * s1;
 		vwy[offset] = d_Cvwp1 * (float)VelocityWParameter1y[offset] * (float)vwy[offset] - d_Cvwp2 * (float)VelocityWParameter2y[offset] * (y1 + y2 + y3) - d_Cvwp3 * (float)VelocityWParameter3y[offset] * s2;
-		vwz[offset] = d_Cvwp1 * (float)VelocityWParameter1z[offset] * (float)vwz[offset] - d_Cvwp2 * (float)VelocityWParameter2z[offset] * (z1 + z2 + z3) - d_Cvwp3 * (float)VelocityWParameter3y[offset] * s3;
+		vwz[offset] = d_Cvwp1 * (float)VelocityWParameter1z[offset] * (float)vwz[offset] - d_Cvwp2 * (float)VelocityWParameter2z[offset] * (z1 + z2 + z3) - d_Cvwp3 * (float)VelocityWParameter3z[offset] * s3;
 
 
 		vux[offset] = (float)vux[offset] + d_Cvup1 * (float)VelocityUParameter1x[offset] * (x1 + x2 + x3) - d_Cvup2 * (float)VelocityUParameter2x[offset] * ((float)vwx[offset] - (float)vwx2[offset]);
@@ -246,12 +246,12 @@ __global__ void FD_Vmid(data_t *vux, data_t *vuy, data_t *vuz,
 	int iy = threadIdx.y + blockIdx.y * blockDim.y;
 	int iz = threadIdx.z + blockIdx.z * blockDim.z;
 	int offset = ix + iy * nxt + (iz + partIndex * nzt) * nxt * nyt;
-	int offset_b = ix + iy * nxt + ((iz + partIndex * nzt) - 1) * nxt * nyt;//婵炴埊鎷??
-	int offset_r = ix + 1 + iy * nxt + (iz + partIndex * nzt) * nxt * nyt;//闂侀潻鎷??
-	int offset_h = ix + (iy - 1) * nxt + (iz + partIndex * nzt) * nxt * nyt;//闂侀潻鎷??
-	int offset_q = ix + (iy + 1) * nxt + (iz + partIndex * nzt) * nxt * nyt;//闂侀潻鎷??
-	int offset_l = ix - 1 + iy * nxt + (iz + partIndex * nzt) * nxt * nyt;//閻庣櫢鎷??
-	int offset_u = ix + iy * nxt + (1 + (iz + partIndex * nzt)) * nxt * nyt;//婵炴埊鎷??
+	int offset_b = ix + iy * nxt + ((iz + partIndex * nzt) - 1) * nxt * nyt;//憍萇�??
+	int offset_r = ix + 1 + iy * nxt + (iz + partIndex * nzt) * nxt * nyt;//��瞏駁??
+	int offset_h = ix + (iy - 1) * nxt + (iz + partIndex * nzt) * nxt * nyt;//��瞏駁??
+	int offset_q = ix + (iy + 1) * nxt + (iz + partIndex * nzt) * nxt * nyt;//��瞏駁??
+	int offset_l = ix - 1 + iy * nxt + (iz + partIndex * nzt) * nxt * nyt;//�餃漆瑹ａ??
+	int offset_u = ix + iy * nxt + (1 + (iz + partIndex * nzt)) * nxt * nyt;//憍萇�??
 
 	if(ix > 0 && iy > 0 && iz >= 0 && ix < (nxt - 1) && iy < (nyt - 1) && iz <= (nzt - 1))
 	{
@@ -332,12 +332,12 @@ __global__ void FD_Vbottom(data_t* vux, data_t* vuy, data_t* vuz,
 	int iy = threadIdx.y + blockIdx.y * blockDim.y;
 	int iz = threadIdx.z + blockIdx.z * blockDim.z;
 	int offset = ix + iy * nxt + (iz + partIndex * nzt) * nxt * nyt;
-	int offset_b = ix + iy * nxt + ((iz + partIndex * nzt) - 1) * nxt * nyt;//婵炴埊鎷??
-	int offset_r = ix + 1 + iy * nxt + (iz + partIndex * nzt) * nxt * nyt;//闂侀潻鎷??
-	int offset_h = ix + (iy - 1) * nxt + (iz + partIndex * nzt) * nxt * nyt;//闂侀潻鎷??
-	int offset_q = ix + (iy + 1) * nxt + (iz + partIndex * nzt) * nxt * nyt;//闂侀潻鎷??
-	int offset_l = ix - 1 + iy * nxt + (iz + partIndex * nzt) * nxt * nyt;//閻庣櫢鎷??
-	int offset_u = ix + iy * nxt + (1 + (iz + partIndex * nzt)) * nxt * nyt;//婵炴埊鎷??
+	int offset_b = ix + iy * nxt + ((iz + partIndex * nzt) - 1) * nxt * nyt;//憍萇�??
+	int offset_r = ix + 1 + iy * nxt + (iz + partIndex * nzt) * nxt * nyt;//��瞏駁??
+	int offset_h = ix + (iy - 1) * nxt + (iz + partIndex * nzt) * nxt * nyt;//��瞏駁??
+	int offset_q = ix + (iy + 1) * nxt + (iz + partIndex * nzt) * nxt * nyt;//��瞏駁??
+	int offset_l = ix - 1 + iy * nxt + (iz + partIndex * nzt) * nxt * nyt;//�餃漆瑹ａ??
+	int offset_u = ix + iy * nxt + (1 + (iz + partIndex * nzt)) * nxt * nyt;//憍萇�??
 
 	if(ix > 0 && iy > 0 && iz > 0 && ix < (nxt - 1) && iy < (nyt - 1) && iz <= (nzt - 1))
 	{
@@ -417,12 +417,12 @@ __global__ void FD_Ttop(data_t* vux, data_t* vuy, data_t* vuz, data_t* txx, data
 	int iy = threadIdx.y + blockIdx.y * blockDim.y;
 	int iz = threadIdx.z + blockIdx.z * blockDim.z;
 	int offset = ix + iy * nxt + (iz + partIndex * nzt) * nxt * nyt;
-	int offset_b = ix + iy * nxt + ((iz + partIndex * nzt) - 1) * nxt * nyt;//婵炴埊鎷??
-	int offset_r = ix + 1 + iy * nxt + (iz + partIndex * nzt) * nxt * nyt;//闂侀潻鎷??
-	int offset_h = ix + (iy - 1) * nxt + (iz + partIndex * nzt) * nxt * nyt;//闂侀潻鎷??
-	int offset_q = ix + (iy + 1) * nxt + (iz + partIndex * nzt) * nxt * nyt;//闂侀潻鎷??
-	int offset_l = ix - 1 + iy * nxt + (iz + partIndex * nzt) * nxt * nyt;//閻庣櫢鎷??
-	int offset_u = ix + iy * nxt + (1 + (iz + partIndex * nzt)) * nxt * nyt;//婵炴埊鎷??
+	int offset_b = ix + iy * nxt + ((iz + partIndex * nzt) - 1) * nxt * nyt;//憍萇�??
+	int offset_r = ix + 1 + iy * nxt + (iz + partIndex * nzt) * nxt * nyt;//��瞏駁??
+	int offset_h = ix + (iy - 1) * nxt + (iz + partIndex * nzt) * nxt * nyt;//��瞏駁??
+	int offset_q = ix + (iy + 1) * nxt + (iz + partIndex * nzt) * nxt * nyt;//��瞏駁??
+	int offset_l = ix - 1 + iy * nxt + (iz + partIndex * nzt) * nxt * nyt;//�餃漆瑹ａ??
+	int offset_u = ix + iy * nxt + (1 + (iz + partIndex * nzt)) * nxt * nyt;//憍萇�??
 
 
 	if(ix > 0 && iy > 0 && iz >= 0 && ix < (nxt - 1) && iy < (nyt - 1) && iz < (nzt - 1))
@@ -507,12 +507,12 @@ __global__ void FD_Tmid(data_t* vux, data_t* vuy, data_t* vuz, data_t* txx, data
 	int iy = threadIdx.y + blockIdx.y * blockDim.y;
 	int iz = threadIdx.z + blockIdx.z * blockDim.z;
 	int offset = ix + iy * nxt + (iz + partIndex * nzt) * nxt * nyt;
-	int offset_b = ix + iy * nxt + ((iz + partIndex * nzt) - 1) * nxt * nyt;//婵炴埊鎷??
-	int offset_r = ix + 1 + iy * nxt + (iz + partIndex * nzt) * nxt * nyt;//闂侀潻鎷??
-	int offset_h = ix + (iy - 1) * nxt + (iz + partIndex * nzt) * nxt * nyt;//闂侀潻鎷??
-	int offset_q = ix + (iy + 1) * nxt + (iz + partIndex * nzt) * nxt * nyt;//闂侀潻鎷??
-	int offset_l = ix - 1 + iy * nxt + (iz + partIndex * nzt) * nxt * nyt;//閻庣櫢鎷??
-	int offset_u = ix + iy * nxt + (1 + (iz + partIndex * nzt)) * nxt * nyt;//婵炴埊鎷??
+	int offset_b = ix + iy * nxt + ((iz + partIndex * nzt) - 1) * nxt * nyt;//憍萇�??
+	int offset_r = ix + 1 + iy * nxt + (iz + partIndex * nzt) * nxt * nyt;//��瞏駁??
+	int offset_h = ix + (iy - 1) * nxt + (iz + partIndex * nzt) * nxt * nyt;//��瞏駁??
+	int offset_q = ix + (iy + 1) * nxt + (iz + partIndex * nzt) * nxt * nyt;//��瞏駁??
+	int offset_l = ix - 1 + iy * nxt + (iz + partIndex * nzt) * nxt * nyt;//�餃漆瑹ａ??
+	int offset_u = ix + iy * nxt + (1 + (iz + partIndex * nzt)) * nxt * nyt;//憍萇�??
 
 
 	if(ix > 0 && iy > 0 && iz >= 0 && ix < (nxt - 1) && iy < (nyt - 1) && iz <= (nzt - 1))
@@ -597,12 +597,12 @@ __global__ void FD_Tbottom(data_t* vux, data_t* vuy, data_t* vuz, data_t* txx, d
 	int iy = threadIdx.y + blockIdx.y * blockDim.y;
 	int iz = threadIdx.z + blockIdx.z * blockDim.z;
 	int offset = ix + iy * nxt + (iz + partIndex * nzt) * nxt * nyt;
-	int offset_b = ix + iy * nxt + ((iz + partIndex * nzt) - 1) * nxt * nyt;//婵炴埊鎷??
-	int offset_r = ix + 1 + iy * nxt + (iz + partIndex * nzt) * nxt * nyt;//闂侀潻鎷??
-	int offset_h = ix + (iy - 1) * nxt + (iz + partIndex * nzt) * nxt * nyt;//闂侀潻鎷??
-	int offset_q = ix + (iy + 1) * nxt + (iz + partIndex * nzt) * nxt * nyt;//闂侀潻鎷??
-	int offset_l = ix - 1 + iy * nxt + (iz + partIndex * nzt) * nxt * nyt;//閻庣櫢鎷??
-	int offset_u = ix + iy * nxt + (1 + (iz + partIndex * nzt)) * nxt * nyt;//婵炴埊鎷??
+	int offset_b = ix + iy * nxt + ((iz + partIndex * nzt) - 1) * nxt * nyt;//憍萇�??
+	int offset_r = ix + 1 + iy * nxt + (iz + partIndex * nzt) * nxt * nyt;//��瞏駁??
+	int offset_h = ix + (iy - 1) * nxt + (iz + partIndex * nzt) * nxt * nyt;//��瞏駁??
+	int offset_q = ix + (iy + 1) * nxt + (iz + partIndex * nzt) * nxt * nyt;//��瞏駁??
+	int offset_l = ix - 1 + iy * nxt + (iz + partIndex * nzt) * nxt * nyt;//�餃漆瑹ａ??
+	int offset_u = ix + iy * nxt + (1 + (iz + partIndex * nzt)) * nxt * nyt;//憍萇�??
 
 
 	if(ix > 0 && iy > 0 && iz > 0 && ix < (nxt - 1) && iy < (nyt - 1) && iz <= (nzt - 1))
@@ -683,23 +683,23 @@ void Send_halo_top_V(int myid, int *coord, blockInfo *block_info, MPI_Request *r
 		MPI_Isend(block_info->halo_Vwz_up_pack, (nxt * nyt) * 2, MPI_BYTE, up, 23, MCW, &req_send[(*send_count)++]);
 	}
 	
-	//闁兼眹鍎扮粭澶愬及椤栨稒浠榶閺夌偟顥愮粩鐔虹磽濮掝槒n闁汇劌�??换妯肩矙閿燂�??
+	//��寥��桃痍瞉嗆�中�函�瘚朱�箏��‘�桃痔�蝤賣耨��n���蕭??�Ｗ旬�拍��輻�嚙??
 	if(coord[1] != 0){
 
 		MPI_Isend(block_info->halo_Vux_back_top_pack, (nxt * nzt) * 2, MPI_BYTE, back, 6, MCW, &req_send[(*send_count)++]);
 		MPI_Isend(block_info->halo_Vuz_back_top_pack, (nxt * nzt) * 2, MPI_BYTE, back, 10, MCW, &req_send[(*send_count)++]);
 	}
-	//闁兼眹鍎扮粭澶愬及閻ヨ姤�???壕�??彾缂傚�?�螖ax闁汇劌�??换妯肩矙閿燂�??
+	//��寥��桃痍瞉嗆��典坐嚙???憯蕭??敶曄��?寡�ax���蕭??�Ｗ旬�拍��輻�嚙??
 	if(coord[1] != Ymax - 1){
 		MPI_Isend(block_info->halo_Vuy_front_top_pack, (nxt * nzt) * 2, MPI_BYTE, forward, 9, MCW, &req_send[(*send_count)++]);
 		MPI_Isend(block_info->halo_Vwy_front_top_pack, (nxt * nzt) * 2, MPI_BYTE, forward, 22, MCW, &req_send[(*send_count)++]);
 	}
-	//闁兼眹鍎扮粭澶愬及閻ョ粯�???壕�??彾缂傚�?�螖in闁汇劌�??换妯肩矙閿燂�??
+	//��寥��桃痍瞉嗆��抒盔嚙???憯蕭??敶曄��?寡�in���蕭??�Ｗ旬�拍��輻�嚙??
 	if(coord[0] != 0){
 		MPI_Isend(block_info->halo_Vuy_left_top_pack, (nyt * nzt) * 2, MPI_BYTE, left, 2, MCW, &req_send[(*send_count)++]);
 		MPI_Isend(block_info->halo_Vuz_left_top_pack, (nyt * nzt) * 2, MPI_BYTE, left, 4, MCW, &req_send[(*send_count)++]);
 	}
-	//闁兼眹鍎扮粭澶愬及閻ョ粯�???壕�??彾缂傚�?�螖ax闁汇劌�??换妯肩矙閿燂�??
+	//��寥��桃痍瞉嗆��抒盔嚙???憯蕭??敶曄��?寡�ax���蕭??�Ｗ旬�拍��輻�嚙??
 	if(coord[0] != Xmax - 1){
 		MPI_Isend(block_info->halo_Vux_right_top_pack, (nyt * nzt) * 2, MPI_BYTE, right, 1, MCW, &req_send[(*send_count)++]);
 		MPI_Isend(block_info->halo_Vwx_right_top_pack, (nyt * nzt) * 2, MPI_BYTE, right, 21, MCW, &req_send[(*send_count)++]);
@@ -716,22 +716,22 @@ void Recv_halo_top_V(int myid, int *coord, blockInfo *block_info, MPI_Request *r
 		MPI_Irecv(block_info->halo_Vuy_down_recv, (nxt * nyt) * 2, MPI_BYTE, up, 5, MCW, &req_recv[(*recv_count)++]);
 	}
 	
-	//闁兼眹鍎扮粭澶愬及椤栨稒浠榶閺夌偟顥愮粩鐔虹磽濮掝槒n闁汇劌�??换妯肩矙閿燂�??
+	//��寥��桃痍瞉嗆�中�函�瘚朱�箏��‘�桃痔�蝤賣耨��n���蕭??�Ｗ旬�拍��輻�嚙??
 	if(coord[1] != 0){
 		MPI_Irecv(block_info->halo_Vuy_front_top_recv, (nxt * nzt) * 2, MPI_BYTE, back, 9, MCW, &req_recv[(*recv_count)++]);
 		MPI_Irecv(block_info->halo_Vwy_front_top_recv, (nxt * nzt) * 2, MPI_BYTE, back, 22, MCW, &req_recv[(*recv_count)++]);
 	}
-	//闁兼眹鍎扮粭澶愬及閻ヨ姤�???壕�??彾缂傚�?�螖ax闁汇劌�??换妯肩矙閿燂�??
+	//��寥��桃痍瞉嗆��典坐嚙???憯蕭??敶曄��?寡�ax���蕭??�Ｗ旬�拍��輻�嚙??
 	if(coord[1] != Ymax - 1){
 		MPI_Irecv(block_info->halo_Vux_back_top_recv, (nxt * nzt) * 2, MPI_BYTE, forward, 6, MCW, &req_recv[(*recv_count)++]);
 		MPI_Irecv(block_info->halo_Vuz_back_top_recv, (nxt * nzt) * 2, MPI_BYTE, forward, 10, MCW, &req_recv[(*recv_count)++]);
 	}
-	//闁兼眹鍎扮粭澶愬及閻ョ粯�???壕�??彾缂傚�?�螖in闁汇劌�??换妯肩矙閿燂�??
+	//��寥��桃痍瞉嗆��抒盔嚙???憯蕭??敶曄��?寡�in���蕭??�Ｗ旬�拍��輻�嚙??
 	if(coord[0] != 0){
 		MPI_Irecv(block_info->halo_Vux_right_top_recv, (nyt * nzt) * 2, MPI_BYTE, left, 1, MCW, &req_recv[(*recv_count)++]);
 		MPI_Irecv(block_info->halo_Vwx_right_top_recv, (nyt * nzt) * 2, MPI_BYTE, left, 21, MCW, &req_recv[(*recv_count)++]);
 	}
-	//闁兼眹鍎扮粭澶愬及閻ョ粯�???壕�??彾缂傚�?�螖ax闁汇劌�??换妯肩矙閿燂�??
+	//��寥��桃痍瞉嗆��抒盔嚙???憯蕭??敶曄��?寡�ax���蕭??�Ｗ旬�拍��輻�嚙??
 	if(coord[0] != Xmax - 1){
 		MPI_Irecv(block_info->halo_Vuy_left_top_recv, (nyt * nzt) * 2, MPI_BYTE, right, 2, MCW, &req_recv[(*recv_count)++]);
 		MPI_Irecv(block_info->halo_Vuz_left_top_recv, (nyt * nzt) * 2, MPI_BYTE, right, 4, MCW, &req_recv[(*recv_count)++]);
@@ -747,23 +747,23 @@ void Send_halo_top_T(int myid, int *coord, blockInfo *block_info, MPI_Request *r
 		MPI_Isend(block_info->halo_Txz_up_pack, (nxt * nyt) * 2, MPI_BYTE, up, 19, MCW, &req_send[(*send_count)++]);
 		MPI_Isend(block_info->halo_Tyz_up_pack, (nxt * nyt) * 2, MPI_BYTE, up, 20, MCW, &req_send[(*send_count)++]);
 	}
-	//闁兼眹鍎扮粭澶愬及椤栨稒浠榶閺夌偟顥愮粩鐔虹磽濮掝槒n闁汇劌�??换妯肩矙閿燂�??
+	//��寥��桃痍瞉嗆�中�函�瘚朱�箏��‘�桃痔�蝤賣耨��n���蕭??�Ｗ旬�拍��輻�嚙??
 	if(coord[1] != 0){
 
 		MPI_Isend(block_info->halo_Tyy_back_top_pack, (nxt * nzt) * 2, MPI_BYTE, back, 15, MCW, &req_send[(*send_count)++]);
 		MPI_Isend(block_info->halo_ss_back_top_pack, (nxt * nzt) * 2, MPI_BYTE, back, 25, MCW, &req_send[(*send_count)++]);
 	}
-	//闁兼眹鍎扮粭澶愬及閻ヨ姤�???壕�??彾缂傚�?�螖ax闁汇劌�??换妯肩矙閿燂�??
+	//��寥��桃痍瞉嗆��典坐嚙???憯蕭??敶曄��?寡�ax���蕭??�Ｗ旬�拍��輻�嚙??
 	if(coord[1] != Ymax - 1){
 		MPI_Isend(block_info->halo_Tyz_front_top_pack, (nxt * nzt) * 2, MPI_BYTE, forward, 16, MCW, &req_send[(*send_count)++]);
 		MPI_Isend(block_info->halo_Txy_front_top_pack, (nxt * nzt) * 2, MPI_BYTE, forward, 17, MCW, &req_send[(*send_count)++]);
 	}
-	//闁兼眹鍎扮粭澶愬及閻ョ粯�???壕�??彾缂傚�?�螖in闁汇劌�??换妯肩矙閿燂�??
+	//��寥��桃痍瞉嗆��抒盔嚙???憯蕭??敶曄��?寡�in���蕭??�Ｗ旬�拍��輻�嚙??
 	if(coord[0] != 0){
 		MPI_Isend(block_info->halo_Txx_left_top_pack, (nyt * nzt) * 2, MPI_BYTE, left, 14, MCW, &req_send[(*send_count)++]);
 		MPI_Isend(block_info->halo_ss_left_top_pack, (nyt * nzt) * 2, MPI_BYTE, left, 24, MCW, &req_send[(*send_count)++]);
 	}
-	//闁兼眹鍎扮粭澶愬及閻ョ粯�???壕�??彾缂傚�?�螖ax闁汇劌�??换妯肩矙閿燂�??
+	//��寥��桃痍瞉嗆��抒盔嚙???憯蕭??敶曄��?寡�ax���蕭??�Ｗ旬�拍��輻�嚙??
 	if(coord[0] != Xmax - 1){
 		MPI_Isend(block_info->halo_Txy_right_top_pack, (nyt * nzt) * 2, MPI_BYTE, right, 12, MCW, &req_send[(*send_count)++]);
 		MPI_Isend(block_info->halo_Txz_right_top_pack, (nyt * nzt) * 2, MPI_BYTE, right, 13, MCW, &req_send[(*send_count)++]);
@@ -779,22 +779,22 @@ void Recv_halo_top_T(int myid, int *coord, blockInfo *block_info, MPI_Request *r
 		MPI_Irecv(block_info->halo_Tzz_down_recv, (nxt * nyt) * 2, MPI_BYTE, up, 18, MCW, &req_recv[(*recv_count)++]);
 		MPI_Irecv(block_info->halo_ss_down_recv, (nxt * nyt) * 2, MPI_BYTE, up, 26, MCW, &req_recv[(*recv_count)++]);
 	}
-	//闁兼眹鍎扮粭澶愬及椤栨稒浠榶閺夌偟顥愮粩鐔虹磽濮掝槒n闁汇劌�??换妯肩矙閿燂�??
+	//��寥��桃痍瞉嗆�中�函�瘚朱�箏��‘�桃痔�蝤賣耨��n���蕭??�Ｗ旬�拍��輻�嚙??
 	if(coord[1] != 0){
 		MPI_Irecv(block_info->halo_Tyz_front_top_recv, (nxt * nzt) * 2, MPI_BYTE, back, 16, MCW, &req_recv[(*recv_count)++]);
 		MPI_Irecv(block_info->halo_Txy_front_top_recv, (nxt * nzt) * 2, MPI_BYTE, back, 17, MCW, &req_recv[(*recv_count)++]);
 	}
-	//闁兼眹鍎扮粭澶愬及閻ヨ姤�???壕�??彾缂傚�?�螖ax闁汇劌�??换妯肩矙閿燂�??
+	//��寥��桃痍瞉嗆��典坐嚙???憯蕭??敶曄��?寡�ax���蕭??�Ｗ旬�拍��輻�嚙??
 	if(coord[1] != Ymax - 1){
 		MPI_Irecv(block_info->halo_Tyy_back_top_recv, (nxt * nzt) * 2, MPI_BYTE, forward, 15, MCW, &req_recv[(*recv_count)++]);
 		MPI_Irecv(block_info->halo_ss_back_top_recv, (nxt * nzt) * 2, MPI_BYTE, forward, 25, MCW, &req_recv[(*recv_count)++]);
 	}
-	//闁兼眹鍎扮粭澶愬及閻ョ粯�???壕�??彾缂傚�?�螖in闁汇劌�??换妯肩矙閿燂�??
+	//��寥��桃痍瞉嗆��抒盔嚙???憯蕭??敶曄��?寡�in���蕭??�Ｗ旬�拍��輻�嚙??
 	if(coord[0] != 0){
 		MPI_Irecv(block_info->halo_Txy_right_top_recv, (nyt * nzt) * 2, MPI_BYTE, left, 12, MCW, &req_recv[(*recv_count)++]);
 		MPI_Irecv(block_info->halo_Txz_right_top_recv, (nyt * nzt) * 2, MPI_BYTE, left, 13, MCW, &req_recv[(*recv_count)++]);
 	}
-	//闁兼眹鍎扮粭澶愬及閻ョ粯�???壕�??彾缂傚�?�螖ax闁汇劌�??换妯肩矙閿燂�??
+	//��寥��桃痍瞉嗆��抒盔嚙???憯蕭??敶曄��?寡�ax���蕭??�Ｗ旬�拍��輻�嚙??
 	if(coord[0] != Xmax - 1){
 		MPI_Irecv(block_info->halo_Txx_left_top_recv, (nyt * nzt) * 2, MPI_BYTE, right, 14, MCW, &req_recv[(*recv_count)++]);
 		MPI_Irecv(block_info->halo_ss_left_top_recv, (nyt * nzt) * 2, MPI_BYTE, right, 24, MCW, &req_recv[(*recv_count)++]);
@@ -806,23 +806,23 @@ void Send_halo_mid_V(int myid, int *coord, blockInfo *block_info, MPI_Request *r
 	int Xmax = PX;
 	int Ymax = PY;
 	int Zmax = PZ;
-	//闁兼眹鍎扮粭澶愬及椤栨稒浠榶閺夌偟顥愮粩鐔虹磽濮掝槒n闁汇劌�??换妯肩矙閿燂�??
+	//��寥��桃痍瞉嗆�中�函�瘚朱�箏��‘�桃痔�蝤賣耨��n���蕭??�Ｗ旬�拍��輻�嚙??
 	if(coord[1] != 0){
 
 		MPI_Isend(block_info->halo_Vux_back_mid_pack, (nxt * nzt) * 2, MPI_BYTE, back, 30, MCW, &req_send[(*send_count)++]);
 		MPI_Isend(block_info->halo_Vuz_back_mid_pack, (nxt * nzt) * 2, MPI_BYTE, back, 31, MCW, &req_send[(*send_count)++]);
 	}
-	//闁兼眹鍎扮粭澶愬及閻ヨ姤�???壕�??彾缂傚�?�螖ax闁汇劌�??换妯肩矙閿燂�??
+	//��寥��桃痍瞉嗆��典坐嚙???憯蕭??敶曄��?寡�ax���蕭??�Ｗ旬�拍��輻�嚙??
 	if(coord[1] != Ymax - 1){
 		MPI_Isend(block_info->halo_Vuy_front_mid_pack, (nxt * nzt) * 2, MPI_BYTE, forward, 32, MCW, &req_send[(*send_count)++]);
 		MPI_Isend(block_info->halo_Vwy_front_mid_pack, (nxt * nzt) * 2, MPI_BYTE, forward, 33, MCW, &req_send[(*send_count)++]);
 	}
-	//闁兼眹鍎扮粭澶愬及閻ョ粯�???壕�??彾缂傚�?�螖in闁汇劌�??换妯肩矙閿燂�??
+	//��寥��桃痍瞉嗆��抒盔嚙???憯蕭??敶曄��?寡�in���蕭??�Ｗ旬�拍��輻�嚙??
 	if(coord[0] != 0){
 		MPI_Isend(block_info->halo_Vuy_left_mid_pack, (nyt * nzt) * 2, MPI_BYTE, left, 34, MCW, &req_send[(*send_count)++]);
 		MPI_Isend(block_info->halo_Vuz_left_mid_pack, (nyt * nzt) * 2, MPI_BYTE, left, 35, MCW, &req_send[(*send_count)++]);
 	}
-	//闁兼眹鍎扮粭澶愬及閻ョ粯�???壕�??彾缂傚�?�螖ax闁汇劌�??换妯肩矙閿燂�??
+	//��寥��桃痍瞉嗆��抒盔嚙???憯蕭??敶曄��?寡�ax���蕭??�Ｗ旬�拍��輻�嚙??
 	if(coord[0] != Xmax - 1){
 		MPI_Isend(block_info->halo_Vux_right_mid_pack, (nyt * nzt) * 2, MPI_BYTE, right, 36, MCW, &req_send[(*send_count)++]);
 		MPI_Isend(block_info->halo_Vwx_right_mid_pack, (nyt * nzt) * 2, MPI_BYTE, right, 37, MCW, &req_send[(*send_count)++]);
@@ -834,22 +834,22 @@ void Recv_halo_mid_V(int myid, int *coord, blockInfo *block_info, MPI_Request *r
 	int Xmax = PX;
 	int Ymax = PY;
 	int Zmax = PZ;
-	//闁兼眹鍎扮粭澶愬及椤栨稒浠榶閺夌偟顥愮粩鐔虹磽濮掝槒n闁汇劌�??换妯肩矙閿燂�??
+	//��寥��桃痍瞉嗆�中�函�瘚朱�箏��‘�桃痔�蝤賣耨��n���蕭??�Ｗ旬�拍��輻�嚙??
 	if(coord[1] != 0){
 		MPI_Irecv(block_info->halo_Vuy_front_mid_recv, (nxt * nzt) * 2, MPI_BYTE, back, 32, MCW, &req_recv[(*recv_count)++]);
 		MPI_Irecv(block_info->halo_Vwy_front_mid_recv, (nxt * nzt) * 2, MPI_BYTE, back, 33, MCW, &req_recv[(*recv_count)++]);
 	}
-	//闁兼眹鍎扮粭澶愬及閻ヨ姤�???壕�??彾缂傚�?�螖ax闁汇劌�??换妯肩矙閿燂�??
+	//��寥��桃痍瞉嗆��典坐嚙???憯蕭??敶曄��?寡�ax���蕭??�Ｗ旬�拍��輻�嚙??
 	if(coord[1] != Ymax - 1){
 		MPI_Irecv(block_info->halo_Vux_back_mid_recv, (nxt * nzt) * 2, MPI_BYTE, forward, 30, MCW, &req_recv[(*recv_count)++]);
 		MPI_Irecv(block_info->halo_Vuz_back_mid_recv, (nxt * nzt) * 2, MPI_BYTE, forward, 31, MCW, &req_recv[(*recv_count)++]);
 	}
-	//闁兼眹鍎扮粭澶愬及閻ョ粯�???壕�??彾缂傚�?�螖in闁汇劌�??换妯肩矙閿燂�??
+	//��寥��桃痍瞉嗆��抒盔嚙???憯蕭??敶曄��?寡�in���蕭??�Ｗ旬�拍��輻�嚙??
 	if(coord[0] != 0){
 		MPI_Irecv(block_info->halo_Vux_right_mid_recv, (nyt * nzt) * 2, MPI_BYTE, left, 36, MCW, &req_recv[(*recv_count)++]);
 		MPI_Irecv(block_info->halo_Vwx_right_mid_recv, (nyt * nzt) * 2, MPI_BYTE, left, 37, MCW, &req_recv[(*recv_count)++]);
 	}
-	//闁兼眹鍎扮粭澶愬及閻ョ粯�???壕�??彾缂傚�?�螖ax闁汇劌�??换妯肩矙閿燂�??
+	//��寥��桃痍瞉嗆��抒盔嚙???憯蕭??敶曄��?寡�ax���蕭??�Ｗ旬�拍��輻�嚙??
 	if(coord[0] != Xmax - 1){
 		MPI_Irecv(block_info->halo_Vuy_left_mid_recv, (nyt * nzt) * 2, MPI_BYTE, right, 34, MCW, &req_recv[(*recv_count)++]);
 		MPI_Irecv(block_info->halo_Vuz_left_mid_recv, (nyt * nzt) * 2, MPI_BYTE, right, 35, MCW, &req_recv[(*recv_count)++]);
@@ -861,23 +861,23 @@ void Send_halo_mid_T(int myid, int *coord, blockInfo *block_info, MPI_Request *r
 	int Xmax = PX;
 	int Ymax = PY;
 	int Zmax = PZ;
-	//闁兼眹鍎扮粭澶愬及椤栨稒浠榶閺夌偟顥愮粩鐔虹磽濮掝槒n闁汇劌�??换妯肩矙閿燂�??
+	//��寥��桃痍瞉嗆�中�函�瘚朱�箏��‘�桃痔�蝤賣耨��n���蕭??�Ｗ旬�拍��輻�嚙??
 	if(coord[1] != 0){
 
 		MPI_Isend(block_info->halo_Tyy_back_mid_pack, (nxt * nzt) * 2, MPI_BYTE, back, 50, MCW, &req_send[(*send_count)++]);
 		MPI_Isend(block_info->halo_ss_back_mid_pack, (nxt * nzt) * 2, MPI_BYTE, back, 51, MCW, &req_send[(*send_count)++]);
 	}
-	//闁兼眹鍎扮粭澶愬及閻ヨ姤�???壕�??彾缂傚�?�螖ax闁汇劌�??换妯肩矙閿燂�??
+	//��寥��桃痍瞉嗆��典坐嚙???憯蕭??敶曄��?寡�ax���蕭??�Ｗ旬�拍��輻�嚙??
 	if(coord[1] != Ymax - 1){
 		MPI_Isend(block_info->halo_Tyz_front_mid_pack, (nxt * nzt) * 2, MPI_BYTE, forward, 52, MCW, &req_send[(*send_count)++]);
 		MPI_Isend(block_info->halo_Txy_front_mid_pack, (nxt * nzt) * 2, MPI_BYTE, forward, 53, MCW, &req_send[(*send_count)++]);
 	}
-	//闁兼眹鍎扮粭澶愬及閻ョ粯�???壕�??彾缂傚�?�螖in闁汇劌�??换妯肩矙閿燂�??
+	//��寥��桃痍瞉嗆��抒盔嚙???憯蕭??敶曄��?寡�in���蕭??�Ｗ旬�拍��輻�嚙??
 	if(coord[0] != 0){
 		MPI_Isend(block_info->halo_Txx_left_mid_pack, (nyt * nzt) * 2, MPI_BYTE, left, 54, MCW, &req_send[(*send_count)++]);
 		MPI_Isend(block_info->halo_ss_left_mid_pack, (nyt * nzt) * 2, MPI_BYTE, left, 55, MCW, &req_send[(*send_count)++]);
 	}
-	//闁兼眹鍎扮粭澶愬及閻ョ粯�???壕�??彾缂傚�?�螖ax闁汇劌�??换妯肩矙閿燂�??
+	//��寥��桃痍瞉嗆��抒盔嚙???憯蕭??敶曄��?寡�ax���蕭??�Ｗ旬�拍��輻�嚙??
 	if(coord[0] != Xmax - 1){
 		MPI_Isend(block_info->halo_Txy_right_mid_pack, (nyt * nzt) * 2, MPI_BYTE, right, 56, MCW, &req_send[(*send_count)++]);
 		MPI_Isend(block_info->halo_Txz_right_mid_pack, (nyt * nzt) * 2, MPI_BYTE, right, 57, MCW, &req_send[(*send_count)++]);
@@ -889,22 +889,22 @@ void Recv_halo_mid_T(int myid, int *coord, blockInfo *block_info, MPI_Request *r
 	int Xmax = PX;
 	int Ymax = PY;
 	int Zmax = PZ;
-	//闁兼眹鍎扮粭澶愬及椤栨稒浠榶閺夌偟顥愮粩鐔虹磽濮掝槒n闁汇劌�??换妯肩矙閿燂�??
+	//��寥��桃痍瞉嗆�中�函�瘚朱�箏��‘�桃痔�蝤賣耨��n���蕭??�Ｗ旬�拍��輻�嚙??
 	if(coord[1] != 0){
 		MPI_Irecv(block_info->halo_Tyz_front_mid_recv, (nxt * nzt) * 2, MPI_BYTE, back, 52, MCW, &req_recv[(*recv_count)++]);
 		MPI_Irecv(block_info->halo_Txy_front_mid_recv, (nxt * nzt) * 2, MPI_BYTE, back, 53, MCW, &req_recv[(*recv_count)++]);
 	}
-	//闁兼眹鍎扮粭澶愬及閻ヨ姤�???壕�??彾缂傚�?�螖ax闁汇劌�??换妯肩矙閿燂�??
+	//��寥��桃痍瞉嗆��典坐嚙???憯蕭??敶曄��?寡�ax���蕭??�Ｗ旬�拍��輻�嚙??
 	if(coord[1] != Ymax - 1){
 		MPI_Irecv(block_info->halo_Tyy_back_mid_recv, (nxt * nzt) * 2, MPI_BYTE, forward, 50, MCW, &req_recv[(*recv_count)++]);
 		MPI_Irecv(block_info->halo_ss_back_mid_recv, (nxt * nzt) * 2, MPI_BYTE, forward, 51, MCW, &req_recv[(*recv_count)++]);
 	}
-	//闁兼眹鍎扮粭澶愬及閻ョ粯�???壕�??彾缂傚�?�螖in闁汇劌�??换妯肩矙閿燂�??
+	//��寥��桃痍瞉嗆��抒盔嚙???憯蕭??敶曄��?寡�in���蕭??�Ｗ旬�拍��輻�嚙??
 	if(coord[0] != 0){
 		MPI_Irecv(block_info->halo_Txy_right_mid_recv, (nyt * nzt) * 2, MPI_BYTE, left, 56, MCW, &req_recv[(*recv_count)++]);
 		MPI_Irecv(block_info->halo_Txz_right_mid_recv, (nyt * nzt) * 2, MPI_BYTE, left, 57, MCW, &req_recv[(*recv_count)++]);
 	}
-	//闁兼眹鍎扮粭澶愬及閻ョ粯�???壕�??彾缂傚�?�螖ax闁汇劌�??换妯肩矙閿燂�??
+	//��寥��桃痍瞉嗆��抒盔嚙???憯蕭??敶曄��?寡�ax���蕭??�Ｗ旬�拍��輻�嚙??
 	if(coord[0] != Xmax - 1){
 		MPI_Irecv(block_info->halo_Txx_left_mid_recv, (nyt * nzt) * 2, MPI_BYTE, right, 54, MCW, &req_recv[(*recv_count)++]);
 		MPI_Irecv(block_info->halo_ss_left_mid_recv, (nyt * nzt) * 2, MPI_BYTE, right, 55, MCW, &req_recv[(*recv_count)++]);
@@ -916,28 +916,28 @@ void Send_halo_bottom_V(int myid, int *coord, blockInfo *block_info, MPI_Request
 	int Xmax = PX;
 	int Ymax = PY;
 	int Zmax = PZ;
-	//闁兼眹鍎扮粭澶愬及閻ョ偓�???€涙ɑ浠樺☉鎾愁儔濞间即鎯冮崟顔剧?缂佸?�???
+	//��寥��桃痍瞉嗆��批�嚙???�祆��瘚那���瞈�喲�桀�憿?蝻螂?嚙???
 	if(coord[2] != 0){
 		MPI_Isend(block_info->halo_Vux_down_pack, (nxt * nyt) * 2, MPI_BYTE, down, 3, MCW, &req_send[(*send_count)++]);
 		MPI_Isend(block_info->halo_Vuy_down_pack, (nxt * nyt) * 2, MPI_BYTE, down, 5, MCW, &req_send[(*send_count)++]);
 	}
-		//闁兼眹鍎扮粭澶愬及椤栨稒浠榶閺夌偟顥愮粩鐔虹磽濮掝槒n闁汇劌�??换妯肩矙閿燂�??
+		//��寥��桃痍瞉嗆�中�函�瘚朱�箏��‘�桃痔�蝤賣耨��n���蕭??�Ｗ旬�拍��輻�嚙??
 	if(coord[1] != 0){
 
 		MPI_Isend(block_info->halo_Vux_back_bottom_pack, (nxt * nzt) * 2, MPI_BYTE, back, 40, MCW, &req_send[(*send_count)++]);
 		MPI_Isend(block_info->halo_Vuz_back_bottom_pack, (nxt * nzt) * 2, MPI_BYTE, back, 41, MCW, &req_send[(*send_count)++]);
 	}
-	//闁兼眹鍎扮粭澶愬及閻ヨ姤�???壕�??彾缂傚�?�螖ax闁汇劌�??换妯肩矙閿燂�??
+	//��寥��桃痍瞉嗆��典坐嚙???憯蕭??敶曄��?寡�ax���蕭??�Ｗ旬�拍��輻�嚙??
 	if(coord[1] != Ymax - 1){
 		MPI_Isend(block_info->halo_Vuy_front_bottom_pack, (nxt * nzt) * 2, MPI_BYTE, forward, 42, MCW, &req_send[(*send_count)++]);
 		MPI_Isend(block_info->halo_Vwy_front_bottom_pack, (nxt * nzt) * 2, MPI_BYTE, forward, 43, MCW, &req_send[(*send_count)++]);
 	}
-	//闁兼眹鍎扮粭澶愬及閻ョ粯�???壕�??彾缂傚�?�螖in闁汇劌�??换妯肩矙閿燂�??
+	//��寥��桃痍瞉嗆��抒盔嚙???憯蕭??敶曄��?寡�in���蕭??�Ｗ旬�拍��輻�嚙??
 	if(coord[0] != 0){
 		MPI_Isend(block_info->halo_Vuy_left_bottom_pack, (nyt * nzt) * 2, MPI_BYTE, left, 44, MCW, &req_send[(*send_count)++]);
 		MPI_Isend(block_info->halo_Vuz_left_bottom_pack, (nyt * nzt) * 2, MPI_BYTE, left, 45, MCW, &req_send[(*send_count)++]);
 	}
-	//闁兼眹鍎扮粭澶愬及閻ョ粯�???壕�??彾缂傚�?�螖ax闁汇劌�??换妯肩矙閿燂�??
+	//��寥��桃痍瞉嗆��抒盔嚙???憯蕭??敶曄��?寡�ax���蕭??�Ｗ旬�拍��輻�嚙??
 	if(coord[0] != Xmax - 1){
 		MPI_Isend(block_info->halo_Vux_right_bottom_pack, (nyt * nzt) * 2, MPI_BYTE, right, 46, MCW, &req_send[(*send_count)++]);
 		MPI_Isend(block_info->halo_Vwx_right_bottom_pack, (nyt * nzt) * 2, MPI_BYTE, right, 47, MCW, &req_send[(*send_count)++]);
@@ -951,27 +951,27 @@ void Recv_halo_bottom_V(int myid, int *coord, blockInfo *block_info, MPI_Request
 	int Xmax = PX;
 	int Ymax = PY;
 	int Zmax = PZ;
-	//闁兼眹鍎扮粭澶愬及閻ョ偓�???€涙ɑ浠樺☉鎾愁儔濞间即鎯冮崟顔剧?缂佸?�???
+	//��寥��桃痍瞉嗆��批�嚙???�祆��瘚那���瞈�喲�桀�憿?蝻螂?嚙???
 	if(coord[2] != 0){
 		MPI_Irecv(block_info->halo_Vuz_up_recv, (nxt * nyt) * 2, MPI_BYTE, down, 7, MCW, &req_recv[(*recv_count)++]);
 		MPI_Irecv(block_info->halo_Vwz_up_recv, (nxt * nyt) * 2, MPI_BYTE, down, 23, MCW, &req_recv[(*recv_count)++]);
 	}
-		//闁兼眹鍎扮粭澶愬及椤栨稒浠榶閺夌偟顥愮粩鐔虹磽濮掝槒n闁汇劌�??换妯肩矙閿燂�??
+		//��寥��桃痍瞉嗆�中�函�瘚朱�箏��‘�桃痔�蝤賣耨��n���蕭??�Ｗ旬�拍��輻�嚙??
 	if(coord[1] != 0){
 		MPI_Irecv(block_info->halo_Vuy_front_bottom_recv, (nxt * nzt) * 2, MPI_BYTE, back, 42, MCW, &req_recv[(*recv_count)++]);
 		MPI_Irecv(block_info->halo_Vwy_front_bottom_recv, (nxt * nzt) * 2, MPI_BYTE, back, 43, MCW, &req_recv[(*recv_count)++]);
 	}
-	//闁兼眹鍎扮粭澶愬及閻ヨ姤�???壕�??彾缂傚�?�螖ax闁汇劌�??换妯肩矙閿燂�??
+	//��寥��桃痍瞉嗆��典坐嚙???憯蕭??敶曄��?寡�ax���蕭??�Ｗ旬�拍��輻�嚙??
 	if(coord[1] != Ymax - 1){
 		MPI_Irecv(block_info->halo_Vux_back_bottom_recv, (nxt * nzt) * 2, MPI_BYTE, forward, 40, MCW, &req_recv[(*recv_count)++]);
 		MPI_Irecv(block_info->halo_Vuz_back_bottom_recv, (nxt * nzt) * 2, MPI_BYTE, forward, 41, MCW, &req_recv[(*recv_count)++]);
 	}
-	//闁兼眹鍎扮粭澶愬及閻ョ粯�???壕�??彾缂傚�?�螖in闁汇劌�??换妯肩矙閿燂�??
+	//��寥��桃痍瞉嗆��抒盔嚙???憯蕭??敶曄��?寡�in���蕭??�Ｗ旬�拍��輻�嚙??
 	if(coord[0] != 0){
 		MPI_Irecv(block_info->halo_Vux_right_bottom_recv, (nyt * nzt) * 2, MPI_BYTE, left, 46, MCW, &req_recv[(*recv_count)++]);
 		MPI_Irecv(block_info->halo_Vwx_right_bottom_recv, (nyt * nzt) * 2, MPI_BYTE, left, 47, MCW, &req_recv[(*recv_count)++]);
 	}
-	//闁兼眹鍎扮粭澶愬及閻ョ粯�???壕�??彾缂傚�?�螖ax闁汇劌�??换妯肩矙閿燂�??
+	//��寥��桃痍瞉嗆��抒盔嚙???憯蕭??敶曄��?寡�ax���蕭??�Ｗ旬�拍��輻�嚙??
 	if(coord[0] != Xmax - 1){
 		MPI_Irecv(block_info->halo_Vuy_left_bottom_recv, (nyt * nzt) * 2, MPI_BYTE, right, 44, MCW, &req_recv[(*recv_count)++]);
 		MPI_Irecv(block_info->halo_Vuz_left_bottom_recv, (nyt * nzt) * 2, MPI_BYTE, right, 45, MCW, &req_recv[(*recv_count)++]);
@@ -985,28 +985,28 @@ void Send_halo_bottom_T(int myid, int *coord, blockInfo *block_info, MPI_Request
 	int Xmax = PX;
 	int Ymax = PY;
 	int Zmax = PZ;
-	//闁兼眹鍎扮粭澶愬及閻ョ偓�???€涙ɑ浠樺☉鎾愁儔濞间即鎯冮崟顔剧?缂佸?�???
+	//��寥��桃痍瞉嗆��批�嚙???�祆��瘚那���瞈�喲�桀�憿?蝻螂?嚙???
 	if(coord[2] != 0){
 		MPI_Isend(block_info->halo_Tzz_down_pack, (nxt * nyt) * 2, MPI_BYTE, down, 18, MCW, &req_send[(*send_count)++]);
 		MPI_Isend(block_info->halo_ss_down_pack, (nxt * nyt) * 2, MPI_BYTE, down, 26, MCW, &req_send[(*send_count)++]);
 	}
-	//闁兼眹鍎扮粭澶愬及椤栨稒浠榶閺夌偟顥愮粩鐔虹磽濮掝槒n闁汇劌�??换妯肩矙閿燂�??
+	//��寥��桃痍瞉嗆�中�函�瘚朱�箏��‘�桃痔�蝤賣耨��n���蕭??�Ｗ旬�拍��輻�嚙??
 	if(coord[1] != 0){
 
 		MPI_Isend(block_info->halo_Tyy_back_bottom_pack, (nxt * nzt) * 2, MPI_BYTE, back, 60, MCW, &req_send[(*send_count)++]);
 		MPI_Isend(block_info->halo_ss_back_bottom_pack, (nxt * nzt) * 2, MPI_BYTE, back, 61, MCW, &req_send[(*send_count)++]);
 	}
-	//闁兼眹鍎扮粭澶愬及閻ヨ姤�???壕�??彾缂傚�?�螖ax闁汇劌�??换妯肩矙閿燂�??
+	//��寥��桃痍瞉嗆��典坐嚙???憯蕭??敶曄��?寡�ax���蕭??�Ｗ旬�拍��輻�嚙??
 	if(coord[1] != Ymax - 1){
 		MPI_Isend(block_info->halo_Tyz_front_bottom_pack, (nxt * nzt) * 2, MPI_BYTE, forward, 62, MCW, &req_send[(*send_count)++]);
 		MPI_Isend(block_info->halo_Txy_front_bottom_pack, (nxt * nzt) * 2, MPI_BYTE, forward, 63, MCW, &req_send[(*send_count)++]);
 	}
-	//闁兼眹鍎扮粭澶愬及閻ョ粯�???壕�??彾缂傚�?�螖in闁汇劌�??换妯肩矙閿燂�??
+	//��寥��桃痍瞉嗆��抒盔嚙???憯蕭??敶曄��?寡�in���蕭??�Ｗ旬�拍��輻�嚙??
 	if(coord[0] != 0){
 		MPI_Isend(block_info->halo_Txx_left_bottom_pack, (nyt * nzt) * 2, MPI_BYTE, left, 64, MCW, &req_send[(*send_count)++]);
 		MPI_Isend(block_info->halo_ss_left_bottom_pack, (nyt * nzt) * 2, MPI_BYTE, left, 65, MCW, &req_send[(*send_count)++]);
 	}
-	//闁兼眹鍎扮粭澶愬及閻ョ粯�???壕�??彾缂傚�?�螖ax闁汇劌�??换妯肩矙閿燂�??
+	//��寥��桃痍瞉嗆��抒盔嚙???憯蕭??敶曄��?寡�ax���蕭??�Ｗ旬�拍��輻�嚙??
 	if(coord[0] != Xmax - 1){
 		MPI_Isend(block_info->halo_Txy_right_bottom_pack, (nyt * nzt) * 2, MPI_BYTE, right, 66, MCW, &req_send[(*send_count)++]);
 		MPI_Isend(block_info->halo_Txz_right_bottom_pack, (nyt * nzt) * 2, MPI_BYTE, right, 67, MCW, &req_send[(*send_count)++]);
@@ -1020,27 +1020,27 @@ void Recv_halo_bottom_T(int myid, int *coord, blockInfo *block_info, MPI_Request
 	int Xmax = PX;
 	int Ymax = PY;
 	int Zmax = PZ;
-	//闁兼眹鍎扮粭澶愬及閻ョ偓�???€涙ɑ浠樺☉鎾愁儔濞间即鎯冮崟顔剧?缂佸?�???
+	//��寥��桃痍瞉嗆��批�嚙???�祆��瘚那���瞈�喲�桀�憿?蝻螂?嚙???
 	if(coord[2] != 0){
 		MPI_Irecv(block_info->halo_Txz_up_recv, (nxt * nyt) * 2, MPI_BYTE, down, 19, MCW, &req_recv[(*recv_count)++]);
 		MPI_Irecv(block_info->halo_Tyz_up_recv, (nxt * nyt) * 2, MPI_BYTE, down, 20, MCW, &req_recv[(*recv_count)++]);
 	}
-	//闁兼眹鍎扮粭澶愬及椤栨稒浠榶閺夌偟顥愮粩鐔虹磽濮掝槒n闁汇劌�??换妯肩矙閿燂�??
+	//��寥��桃痍瞉嗆�中�函�瘚朱�箏��‘�桃痔�蝤賣耨��n���蕭??�Ｗ旬�拍��輻�嚙??
 	if(coord[1] != 0){
 		MPI_Irecv(block_info->halo_Tyz_front_bottom_recv, (nxt * nzt) * 2, MPI_BYTE, back, 62, MCW, &req_recv[(*recv_count)++]);
 		MPI_Irecv(block_info->halo_Txy_front_bottom_recv, (nxt * nzt) * 2, MPI_BYTE, back, 63, MCW, &req_recv[(*recv_count)++]);
 	}
-	//闁兼眹鍎扮粭澶愬及閻ヨ姤�???壕�??彾缂傚�?�螖ax闁汇劌�??换妯肩矙閿燂�??
+	//��寥��桃痍瞉嗆��典坐嚙???憯蕭??敶曄��?寡�ax���蕭??�Ｗ旬�拍��輻�嚙??
 	if(coord[1] != Ymax - 1){
 		MPI_Irecv(block_info->halo_Tyy_back_bottom_recv, (nxt * nzt) * 2, MPI_BYTE, forward, 60, MCW, &req_recv[(*recv_count)++]);
 		MPI_Irecv(block_info->halo_ss_back_bottom_recv, (nxt * nzt) * 2, MPI_BYTE, forward, 61, MCW, &req_recv[(*recv_count)++]);
 	}
-	//闁兼眹鍎扮粭澶愬及閻ョ粯�???壕�??彾缂傚�?�螖in闁汇劌�??换妯肩矙閿燂�??
+	//��寥��桃痍瞉嗆��抒盔嚙???憯蕭??敶曄��?寡�in���蕭??�Ｗ旬�拍��輻�嚙??
 	if(coord[0] != 0){
 		MPI_Irecv(block_info->halo_Txy_right_bottom_recv, (nyt * nzt) * 2, MPI_BYTE, left, 66, MCW, &req_recv[(*recv_count)++]);
 		MPI_Irecv(block_info->halo_Txz_right_bottom_recv, (nyt * nzt) * 2, MPI_BYTE, left, 67, MCW, &req_recv[(*recv_count)++]);
 	}
-	//闁兼眹鍎扮粭澶愬及閻ョ粯�???壕�??彾缂傚�?�螖ax闁汇劌�??换妯肩矙閿燂�??
+	//��寥��桃痍瞉嗆��抒盔嚙???憯蕭??敶曄��?寡�ax���蕭??�Ｗ旬�拍��輻�嚙??
 	if(coord[0] != Xmax - 1){
 		MPI_Irecv(block_info->halo_Txx_left_bottom_recv, (nyt * nzt) * 2, MPI_BYTE, right, 64, MCW, &req_recv[(*recv_count)++]);
 		MPI_Irecv(block_info->halo_ss_left_bottom_recv, (nyt * nzt) * 2, MPI_BYTE, right, 65, MCW, &req_recv[(*recv_count)++]);
@@ -1050,7 +1050,7 @@ void Recv_halo_bottom_T(int myid, int *coord, blockInfo *block_info, MPI_Request
 //wait data send and recive
 void Wait_halo_send(MPI_Request *req_send, int send_count, MPI_Request *req_recv, int recv_count){
     MPI_Status status;
-    // �ȴ����з��Ͳ������
+    // 脹渾垀衄楷冞紱釬俇傖
     for (int i = 0; i < send_count; ++i) {
         MPI_Wait(&req_send[i], &status);
     }
@@ -1058,7 +1058,7 @@ void Wait_halo_send(MPI_Request *req_send, int send_count, MPI_Request *req_recv
 
 void Wait_halo_recv(MPI_Request *req_send, int send_count, MPI_Request *req_recv, int recv_count){
     MPI_Status status;
-    // �ȴ����н��ղ������
+    // 脹渾垀衄諉彶紱釬俇傖
     for (int i = 0; i < recv_count; ++i) {
         MPI_Wait(&req_recv[i], &status);
     }
@@ -1073,7 +1073,7 @@ void Pack_haloVtop(int pid, int halo_part, int *coord, blockInfo *block_info, in
 	int Zmax = PZ;
 
 
-	//闁瑰灚鎸哥€垫Φy妤犵偞濞�???浼存儍閸曨剚娈堕柟璇″櫙缁辨繈寮甸埀顒併亜閺堢數鐟愰柣銊ュⅰy
+	//���乒�屋尖憒斤��嚙???瘚澆���典�憡����單�蝻儘蝜祚�詨�憿蔥鈭�Ｘ�����乒y
 	Block.x = 16;
 	Block.y = 8;
 	Block.z = 1;
@@ -1081,45 +1081,45 @@ void Pack_haloVtop(int pid, int halo_part, int *coord, blockInfo *block_info, in
 	Grid.y = (local_y + Block.y - 1)/ Block.y;
 	Grid.z = 1;
 
-	//闁兼眹鍎扮粭澶愬及閻ョ穲ax閺夆晜绋撻埢鍏肩▔閺冣偓濡茬珦alo 2  閻犱緤绱曢悾�???
+	//��寥��桃痍瞉嗆��抒府ax�箏����餃�����瞈∟�地lo 2  �餌蝺斤跼�Ｘ嚙???
 	if(coord[2] != Zmax - 1 && halo_part == 2){
 		gather_halo_xy <<< Grid, Block, 0, stream >>>(block_info->d_vuz, block_info->halo_Vuz_up_pack, nzt - 2, halo_part);  //tran
 		gather_halo_xy <<< Grid, Block, 0, stream >>>(block_info->d_vwz, block_info->halo_Vwz_up_pack, nzt - 2, halo_part);
 	}
 
-	//闁瑰灚鎸哥€垫Φz妤犵偞濞�???浼存儍閸曨剚娈堕柟鐧告嫹
+	//���乒�屋屹憒斤��嚙???瘚澆���典�憡���姘
 	Block.x = 16;
 	Block.y = 1;
 	Block.z = 8;
 	Grid.x = (local_x + Block.x - 1)/ Block.x;
 	Grid.y = 1;
 	Grid.z = (local_z + Block.z - 1)/ Block.z;
-	//闁兼眹鍎扮粭澶愬及閻モ偓min閺夆晜绋撻埢�???,闁瑰灚鎸哥€垫﹢寮甸�?顒勫礈�?�ュ?妗ㄩ柣銊ュⅰz妤犵偞濞�???�???
+	//��寥��桃痍瞉嗆��Ｗ�min�箏����餃嚙???,���乒�恬飾撖桃�?憿蝷?嫘?憒����乒z憒斤��嚙???嚙???
 	if(coord[1] != 0)
 	{
 		gather_halo_xz <<< Grid, Block, 0, stream >>>(block_info->d_vux, block_info->halo_Vux_back_top_pack, tran, halo_part);
 		gather_halo_xz <<< Grid, Block, 0, stream >>>(block_info->d_vuz, block_info->halo_Vuz_back_top_pack, tran, halo_part);
 	}
-	//闁兼眹鍎扮粭澶愬及閻モ偓max閺夆晜绋撻埢濂告晬鐏炴儳鈪甸柛鏍ф噺濞撳爼宕ユ惔銊︽�?�闁汇劌�???妤犵偞濞�???�???
+	//��寥��桃痍瞉嗆��Ｗ�max�箏����餃瞈��祇��游�芰����箸��喟摰��儭賬?�瘙�嚙???憒斤��嚙???嚙???
 	if(coord[1] != Ymax - 1)
 	{
 		gather_halo_xz <<< Grid, Block, 0, stream >>>(block_info->d_vuy, block_info->halo_Vuy_front_top_pack, nyt - 2, halo_part);
 		gather_halo_xz <<< Grid, Block, 0, stream >>>(block_info->d_vwy, block_info->halo_Vwy_front_top_pack, nyt - 2, halo_part);
 	}
 
-	//闁瑰灚鎸哥€垫Χz妤犵偞濞�???浼存儍閸曨剚娈堕柟鐧告嫹
+	//���乒�屋囫憒斤��嚙???瘚澆���典�憡���姘
 	Block.x = 1;
 	Block.y = 16;
 	Block.z = 8;
 	Grid.x = 1;
 	Grid.y = (local_y + Block.y - 1)/ Block.y;
 	Grid.z = (local_z + Block.z - 1)/ Block.z;
-	//闁兼眹鍎扮粭澶愬及椤栨稒浠榅min闁汇劌�??换妯肩矙鐎ｅ墎绀夐柟�???尭鐎垫﹢寮甸�?顒€顔忛敃浣虹彾闁汇劌澧?妤犵偞濞�???�???
+	//��寥��桃痍瞉嗆�中�函�瘚�min���蕭??�Ｗ旬�拍���憓�憭�嚙???撠剝��恬飾撖桃�?憿憿��童�孵蝨���儒?憒斤��嚙???嚙???
 	if(coord[0] != 0){
 		gather_halo_yz <<< Grid, Block, 0, stream >>>(block_info->d_vuy, block_info->halo_Vuy_left_top_pack, tran, halo_part);
 		gather_halo_yz <<< Grid, Block, 0, stream >>>(block_info->d_vuz, block_info->halo_Vuz_left_top_pack, tran, halo_part);
 	}
-	//闁兼眹鍎扮粭澶愬及椤栨稒浠榅max闁汇劌�??换妯肩矙鐎ｅ墎绀夐柟�???尭鐎垫﹢寮甸�?顒勫矗鐎圭姷鐝堕柣銊ュⅱz妤犵偞濞�???�???
+	//��寥��桃痍瞉嗆�中�函�瘚�max���蕭??�Ｗ旬�拍���憓�憭�嚙???撠剝��恬飾撖桃�?憿���剖孚������乒z憒斤��嚙???嚙???
 	if(coord[0] != Xmax - 1){
 		gather_halo_yz <<< Grid, Block, 0, stream >>>(block_info->d_vux, block_info->halo_Vux_right_top_pack, nxt - 2, halo_part);
 		gather_halo_yz <<< Grid, Block, 0, stream >>>(block_info->d_vwx, block_info->halo_Vwx_right_top_pack, nxt - 2, halo_part);
@@ -1135,39 +1135,39 @@ void Pack_haloVmid(int pid, int halo_part, int *coord, blockInfo *block_info, in
 	int Ymax = PY;
 	int Zmax = PZ;
 
-	//闁瑰灚鎸哥€垫Φz妤犵偞濞�???浼存儍閸曨剚娈堕柟鐧告嫹
+	//���乒�屋屹憒斤��嚙???瘚澆���典�憡���姘
 	Block.x = 16;
 	Block.y = 1;
 	Block.z = 8;
 	Grid.x = (local_x + Block.x - 1)/ Block.x;
 	Grid.y = 1;
 	Grid.z = (local_z + Block.z - 1)/ Block.z;
-	//闁兼眹鍎扮粭澶愬及閻モ偓min閺夆晜绋撻埢�???,闁瑰灚鎸哥€垫﹢寮甸�?顒勫礈�?�ュ?妗ㄩ柣銊ュⅰz妤犵偞濞�???�???
+	//��寥��桃痍瞉嗆��Ｗ�min�箏����餃嚙???,���乒�恬飾撖桃�?憿蝷?嫘?憒����乒z憒斤��嚙???嚙???
 	if(coord[1] != 0)
 	{
 		gather_halo_xz <<< Grid, Block, 0, stream >>>(block_info->d_vux, block_info->halo_Vux_back_mid_pack, tran, halo_part);
 		gather_halo_xz <<< Grid, Block, 0, stream >>>(block_info->d_vuz, block_info->halo_Vuz_back_mid_pack, tran, halo_part);
 	}
-	//闁兼眹鍎扮粭澶愬及閻モ偓max閺夆晜绋撻埢濂告晬鐏炴儳鈪甸柛鏍ф噺濞撳爼宕ユ惔銊︽�?�闁汇劌�???妤犵偞濞�???�???
+	//��寥��桃痍瞉嗆��Ｗ�max�箏����餃瞈��祇��游�芰����箸��喟摰��儭賬?�瘙�嚙???憒斤��嚙???嚙???
 	if(coord[1] != Ymax - 1)
 	{
 		gather_halo_xz <<< Grid, Block, 0, stream >>>(block_info->d_vuy, block_info->halo_Vuy_front_mid_pack, nyt - 2, halo_part);
 		gather_halo_xz <<< Grid, Block, 0, stream >>>(block_info->d_vwy, block_info->halo_Vwy_front_mid_pack, nyt - 2, halo_part);
 	}
 
-	//闁瑰灚鎸哥€垫Χz妤犵偞濞�???浼存儍閸曨剚娈堕柟鐧告嫹
+	//���乒�屋囫憒斤��嚙???瘚澆���典�憡���姘
 	Block.x = 1;
 	Block.y = 16;
 	Block.z = 8;
 	Grid.x = 1;
 	Grid.y = (local_y + Block.y - 1)/ Block.y;
 	Grid.z = (local_z + Block.z - 1)/ Block.z;
-	//闁兼眹鍎扮粭澶愬及椤栨稒浠榅min闁汇劌�??换妯肩矙鐎ｅ墎绀夐柟�???尭鐎垫﹢寮甸�?顒€顔忛敃浣虹彾闁汇劌澧?妤犵偞濞�???�???
+	//��寥��桃痍瞉嗆�中�函�瘚�min���蕭??�Ｗ旬�拍���憓�憭�嚙???撠剝��恬飾撖桃�?憿憿��童�孵蝨���儒?憒斤��嚙???嚙???
 	if(coord[0] != 0){
 		gather_halo_yz <<< Grid, Block, 0, stream >>>(block_info->d_vuy, block_info->halo_Vuy_left_mid_pack, tran, halo_part);
 		gather_halo_yz <<< Grid, Block, 0, stream >>>(block_info->d_vuz, block_info->halo_Vuz_left_mid_pack, tran, halo_part);
 	}
-	//闁兼眹鍎扮粭澶愬及椤栨稒浠榅max闁汇劌�??换妯肩矙鐎ｅ墎绀夐柟�???尭鐎垫﹢寮甸�?顒勫矗鐎圭姷鐝堕柣銊ュⅱz妤犵偞濞�???�???
+	//��寥��桃痍瞉嗆�中�函�瘚�max���蕭??�Ｗ旬�拍���憓�憭�嚙???撠剝��恬飾撖桃�?憿���剖孚������乒z憒斤��嚙???嚙???
 	if(coord[0] != Xmax - 1){
 		gather_halo_yz <<< Grid, Block, 0, stream >>>(block_info->d_vux, block_info->halo_Vux_right_mid_pack, nxt - 2, halo_part);
 		gather_halo_yz <<< Grid, Block, 0, stream >>>(block_info->d_vwx, block_info->halo_Vwx_right_mid_pack, nxt - 2, halo_part);
@@ -1183,45 +1183,45 @@ void Pack_haloVbottom(int pid, int halo_part, int *coord, blockInfo *block_info,
 	int Zmax = PZ;
 	
 
-	//闁瑰灚鎸哥€垫Φz妤犵偞濞�???浼存儍閸曨剚娈堕柟鐧告嫹
+	//���乒�屋屹憒斤��嚙???瘚澆���典�憡���姘
 	Block.x = 16;
 	Block.y = 1;
 	Block.z = 8;
 	Grid.x = (local_x + Block.x - 1)/ Block.x;
 	Grid.y = 1;
 	Grid.z = (local_z + Block.z - 1)/ Block.z;
-	//闁兼眹鍎扮粭澶愬及閻モ偓min閺夆晜绋撻埢�???,闁瑰灚鎸哥€垫﹢寮甸�?顒勫礈�?�ュ?妗ㄩ柣銊ュⅰz妤犵偞濞�???�???
+	//��寥��桃痍瞉嗆��Ｗ�min�箏����餃嚙???,���乒�恬飾撖桃�?憿蝷?嫘?憒����乒z憒斤��嚙???嚙???
 	if(coord[1] != 0)
 	{
 		gather_halo_xz <<< Grid, Block, 0, stream >>>(block_info->d_vux, block_info->halo_Vux_back_bottom_pack, tran, halo_part);
 		gather_halo_xz <<< Grid, Block, 0, stream >>>(block_info->d_vuz, block_info->halo_Vuz_back_bottom_pack, tran, halo_part);
 	}
-	//闁兼眹鍎扮粭澶愬及閻モ偓max閺夆晜绋撻埢濂告晬鐏炴儳鈪甸柛鏍ф噺濞撳爼宕ユ惔銊︽�?�闁汇劌�???妤犵偞濞�???�???
+	//��寥��桃痍瞉嗆��Ｗ�max�箏����餃瞈��祇��游�芰����箸��喟摰��儭賬?�瘙�嚙???憒斤��嚙???嚙???
 	if(coord[1] != Ymax - 1)
 	{
 		gather_halo_xz <<< Grid, Block, 0, stream >>>(block_info->d_vuy, block_info->halo_Vuy_front_bottom_pack, nyt - 2, halo_part);
 		gather_halo_xz <<< Grid, Block, 0, stream >>>(block_info->d_vwy, block_info->halo_Vwy_front_bottom_pack, nyt - 2, halo_part);
 	}
 
-	//闁瑰灚鎸哥€垫Χz妤犵偞濞�???浼存儍閸曨剚娈堕柟鐧告嫹
+	//���乒�屋囫憒斤��嚙???瘚澆���典�憡���姘
 	Block.x = 1;
 	Block.y = 16;
 	Block.z = 8;
 	Grid.x = 1;
 	Grid.y = (local_y + Block.y - 1)/ Block.y;
 	Grid.z = (local_z + Block.z - 1)/ Block.z;
-	//闁兼眹鍎扮粭澶愬及椤栨稒浠榅min闁汇劌�??换妯肩矙鐎ｅ墎绀夐柟�???尭鐎垫﹢寮甸�?顒€顔忛敃浣虹彾闁汇劌澧?妤犵偞濞�???�???
+	//��寥��桃痍瞉嗆�中�函�瘚�min���蕭??�Ｗ旬�拍���憓�憭�嚙???撠剝��恬飾撖桃�?憿憿��童�孵蝨���儒?憒斤��嚙???嚙???
 	if(coord[0] != 0){
 		gather_halo_yz <<< Grid, Block, 0, stream >>>(block_info->d_vuy, block_info->halo_Vuy_left_bottom_pack, tran, halo_part);
 		gather_halo_yz <<< Grid, Block, 0, stream >>>(block_info->d_vuz, block_info->halo_Vuz_left_bottom_pack, tran, halo_part);
 	}
-	//闁兼眹鍎扮粭澶愬及椤栨稒浠榅max闁汇劌�??换妯肩矙鐎ｅ墎绀夐柟�???尭鐎垫﹢寮甸�?顒勫矗鐎圭姷鐝堕柣銊ュⅱz妤犵偞濞�???�???
+	//��寥��桃痍瞉嗆�中�函�瘚�max���蕭??�Ｗ旬�拍���憓�憭�嚙???撠剝��恬飾撖桃�?憿���剖孚������乒z憒斤��嚙???嚙???
 	if(coord[0] != Xmax - 1){
 		gather_halo_yz <<< Grid, Block, 0, stream >>>(block_info->d_vux, block_info->halo_Vux_right_bottom_pack, nxt - 2, halo_part);
 		gather_halo_yz <<< Grid, Block, 0, stream >>>(block_info->d_vwx, block_info->halo_Vwx_right_bottom_pack, nxt - 2, halo_part);
 	}
 	
-	//闁瑰灚鎸哥€垫Φy妤犵偞濞�???浼存儍閸曨剚娈堕柟璇″櫙缁辨繈寮甸埀顒佺▔鐎ｎ喗�???
+	//���乒�屋尖憒斤��嚙???瘚澆���典�憡����單�蝻儘蝜祚�詨�憿蝶��嚚�嚙???
 	Block.x = 16;
 	Block.y = 8;
 	Block.z = 1;
@@ -1243,7 +1243,7 @@ void Pack_haloTtop(int pid, int halo_part, int *coord, blockInfo *block_info, in
 	int Ymax = PY;
 	int Zmax = PZ;
 
-	//闁瑰灚鎸哥€垫Φy妤犵偞濞�???浼存儍閸曨剚娈堕柟璇″櫙缁辨繈寮甸埀顒併亜閺堢數鐟愰柣銊ュⅰy
+	//���乒�屋尖憒斤��嚙???瘚澆���典�憡����單�蝻儘蝜祚�詨�憿蔥鈭�Ｘ�����乒y
 	Block.x = 16;
 	Block.y = 8;
 	Block.z = 1;
@@ -1252,45 +1252,45 @@ void Pack_haloTtop(int pid, int halo_part, int *coord, blockInfo *block_info, in
 	Grid.z = 1;
 
 
-	//闁兼眹鍎扮粭澶愬及閻ョ穲ax閺夆晜绋撻埢鍏肩▔閺冣偓濡茬珦alo 0  閻犱緤绱曢悾�???
+	//��寥��桃痍瞉嗆��抒府ax�箏����餃�����瞈∟�地lo 0  �餌蝺斤跼�Ｘ嚙???
 	if(coord[2] != Zmax - 1 && halo_part == 2){
 		gather_halo_xy <<< Grid, Block, 0, stream >>>(block_info->d_txz, block_info->halo_Txz_up_pack, nzt - 2, halo_part);  //tran
 		gather_halo_xy <<< Grid, Block, 0, stream >>>(block_info->d_tyz, block_info->halo_Tyz_up_pack, nzt - 2, halo_part);
 	}
 
-	//闁瑰灚鎸哥€垫Φz妤犵偞濞�???浼存儍閸曨剚娈堕柟鐧告嫹
+	//���乒�屋屹憒斤��嚙???瘚澆���典�憡���姘
 	Block.x = 16;
 	Block.y = 1;
 	Block.z = 8;
 	Grid.x = (local_x + Block.x - 1)/ Block.x;
 	Grid.y = 1;
 	Grid.z = (local_z + Block.z - 1)/ Block.z;
-	//闁兼眹鍎扮粭澶愬及閻モ偓min閺夆晜绋撻埢�???,闁瑰灚鎸哥€垫﹢寮甸�?顒勫礈�?�ュ?妗ㄩ柣銊ュⅰz妤犵偞濞�???�???
+	//��寥��桃痍瞉嗆��Ｗ�min�箏����餃嚙???,���乒�恬飾撖桃�?憿蝷?嫘?憒����乒z憒斤��嚙???嚙???
 	if(coord[1] != 0)
 	{
 		gather_halo_xz <<< Grid, Block, 0, stream >>>(block_info->d_tyy, block_info->halo_Tyy_back_top_pack, tran, halo_part);
 		gather_halo_xz <<< Grid, Block, 0, stream >>>(block_info->d_ss, block_info->halo_ss_back_top_pack, tran, halo_part);
 	}
-	//闁兼眹鍎扮粭澶愬及閻モ偓max閺夆晜绋撻埢濂告晬鐏炴儳鈪甸柛鏍ф噺濞撳爼宕ユ惔銊︽�?�闁汇劌�???妤犵偞濞�???�???
+	//��寥��桃痍瞉嗆��Ｗ�max�箏����餃瞈��祇��游�芰����箸��喟摰��儭賬?�瘙�嚙???憒斤��嚙???嚙???
 	if(coord[1] != Ymax - 1)
 	{
 		gather_halo_xz <<< Grid, Block, 0, stream >>>(block_info->d_tyz, block_info->halo_Tyz_front_top_pack, nyt - 2, halo_part);
 		gather_halo_xz <<< Grid, Block, 0, stream >>>(block_info->d_txy, block_info->halo_Txy_front_top_pack, nyt - 2, halo_part);
 	}
 
-	//闁瑰灚鎸哥€垫Χz妤犵偞濞�???浼存儍閸曨剚娈堕柟鐧告嫹
+	//���乒�屋囫憒斤��嚙???瘚澆���典�憡���姘
 	Block.x = 1;
 	Block.y = 16;
 	Block.z = 8;
 	Grid.x = 1;
 	Grid.y = (local_y + Block.y - 1)/ Block.y;
 	Grid.z = (local_z + Block.z - 1)/ Block.z;
-	//闁兼眹鍎扮粭澶愬及椤栨稒浠榅min闁汇劌�??换妯肩矙鐎ｅ墎绀夐柟�???尭鐎垫﹢寮甸�?顒€顔忛敃浣虹彾闁汇劌澧?妤犵偞濞�???�???
+	//��寥��桃痍瞉嗆�中�函�瘚�min���蕭??�Ｗ旬�拍���憓�憭�嚙???撠剝��恬飾撖桃�?憿憿��童�孵蝨���儒?憒斤��嚙???嚙???
 	if(coord[0] != 0){
 		gather_halo_yz <<< Grid, Block, 0, stream >>>(block_info->d_txx, block_info->halo_Txx_left_top_pack, tran, halo_part);
 		gather_halo_yz <<< Grid, Block, 0, stream >>>(block_info->d_ss, block_info->halo_ss_left_top_pack, tran, halo_part);
 	}
-	//闁兼眹鍎扮粭澶愬及椤栨稒浠榅max闁汇劌�??换妯肩矙鐎ｅ墎绀夐柟�???尭鐎垫﹢寮甸�?顒勫矗鐎圭姷鐝堕柣銊ュⅱz妤犵偞濞�???�???
+	//��寥��桃痍瞉嗆�中�函�瘚�max���蕭??�Ｗ旬�拍���憓�憭�嚙???撠剝��恬飾撖桃�?憿���剖孚������乒z憒斤��嚙???嚙???
 	if(coord[0] != Xmax - 1){
 		gather_halo_yz <<< Grid, Block, 0, stream >>>(block_info->d_txy, block_info->halo_Txy_right_top_pack, nxt - 2, halo_part);
 		gather_halo_yz <<< Grid, Block, 0, stream >>>(block_info->d_txz, block_info->halo_Txz_right_top_pack, nxt - 2, halo_part);
@@ -1306,39 +1306,39 @@ void Pack_haloTmid(int pid, int halo_part, int *coord, blockInfo *block_info, in
 	int Ymax = PY;
 	int Zmax = PZ;
 
-	//闁瑰灚鎸哥€垫Φz妤犵偞濞�???浼存儍閸曨剚娈堕柟鐧告嫹
+	//���乒�屋屹憒斤��嚙???瘚澆���典�憡���姘
 	Block.x = 16;
 	Block.y = 1;
 	Block.z = 8;
 	Grid.x = (local_x + Block.x - 1)/ Block.x;
 	Grid.y = 1;
 	Grid.z = (local_z + Block.z - 1)/ Block.z;
-	//闁兼眹鍎扮粭澶愬及閻モ偓min閺夆晜绋撻埢�???,闁瑰灚鎸哥€垫﹢寮甸�?顒勫礈�?�ュ?妗ㄩ柣銊ュⅰz妤犵偞濞�???�???
+	//��寥��桃痍瞉嗆��Ｗ�min�箏����餃嚙???,���乒�恬飾撖桃�?憿蝷?嫘?憒����乒z憒斤��嚙???嚙???
 	if(coord[1] != 0)
 	{
 		gather_halo_xz <<< Grid, Block, 0, stream >>>(block_info->d_tyy, block_info->halo_Tyy_back_mid_pack, tran, halo_part);
 		gather_halo_xz <<< Grid, Block, 0, stream >>>(block_info->d_ss, block_info->halo_ss_back_mid_pack, tran, halo_part);
 	}
-	//闁兼眹鍎扮粭澶愬及閻モ偓max閺夆晜绋撻埢濂告晬鐏炴儳鈪甸柛鏍ф噺濞撳爼宕ユ惔銊︽�?�闁汇劌�???妤犵偞濞�???�???
+	//��寥��桃痍瞉嗆��Ｗ�max�箏����餃瞈��祇��游�芰����箸��喟摰��儭賬?�瘙�嚙???憒斤��嚙???嚙???
 	if(coord[1] != Ymax - 1)
 	{
 		gather_halo_xz <<< Grid, Block, 0, stream >>>(block_info->d_tyz, block_info->halo_Tyz_front_mid_pack, nyt - 2, halo_part);
 		gather_halo_xz <<< Grid, Block, 0, stream >>>(block_info->d_txy, block_info->halo_Txy_front_mid_pack, nyt - 2, halo_part);
 	}
 
-	//闁瑰灚鎸哥€垫Χz妤犵偞濞�???浼存儍閸曨剚娈堕柟鐧告嫹
+	//���乒�屋囫憒斤��嚙???瘚澆���典�憡���姘
 	Block.x = 1;
 	Block.y = 16;
 	Block.z = 8;
 	Grid.x = 1;
 	Grid.y = (local_y + Block.y - 1)/ Block.y;
 	Grid.z = (local_z + Block.z - 1)/ Block.z;
-	//闁兼眹鍎扮粭澶愬及椤栨稒浠榅min闁汇劌�??换妯肩矙鐎ｅ墎绀夐柟�???尭鐎垫﹢寮甸�?顒€顔忛敃浣虹彾闁汇劌澧?妤犵偞濞�???�???
+	//��寥��桃痍瞉嗆�中�函�瘚�min���蕭??�Ｗ旬�拍���憓�憭�嚙???撠剝��恬飾撖桃�?憿憿��童�孵蝨���儒?憒斤��嚙???嚙???
 	if(coord[0] != 0){
 		gather_halo_yz <<< Grid, Block, 0, stream >>>(block_info->d_txx, block_info->halo_Txx_left_mid_pack, tran, halo_part);
 		gather_halo_yz <<< Grid, Block, 0, stream >>>(block_info->d_ss, block_info->halo_ss_left_mid_pack, tran, halo_part);
 	}
-	//闁兼眹鍎扮粭澶愬及椤栨稒浠榅max闁汇劌�??换妯肩矙鐎ｅ墎绀夐柟�???尭鐎垫﹢寮甸�?顒勫矗鐎圭姷鐝堕柣銊ュⅱz妤犵偞濞�???�???
+	//��寥��桃痍瞉嗆�中�函�瘚�max���蕭??�Ｗ旬�拍���憓�憭�嚙???撠剝��恬飾撖桃�?憿���剖孚������乒z憒斤��嚙???嚙???
 	if(coord[0] != Xmax - 1){
 		gather_halo_yz <<< Grid, Block, 0, stream >>>(block_info->d_txy, block_info->halo_Txy_right_mid_pack, nxt - 2, halo_part);
 		gather_halo_yz <<< Grid, Block, 0, stream >>>(block_info->d_txz, block_info->halo_Txz_right_mid_pack, nxt - 2, halo_part);
@@ -1354,45 +1354,45 @@ void Pack_haloTbottom(int pid, int halo_part, int *coord, blockInfo *block_info,
 	int Ymax = PY;
 	int Zmax = PZ;
 
-	//闁瑰灚鎸哥€垫Φz妤犵偞濞�???浼存儍閸曨剚娈堕柟鐧告嫹
+	//���乒�屋屹憒斤��嚙???瘚澆���典�憡���姘
 	Block.x = 16;
 	Block.y = 1;
 	Block.z = 8;
 	Grid.x = (local_x + Block.x - 1)/ Block.x;
 	Grid.y = 1;
 	Grid.z = (local_z + Block.z - 1)/ Block.z;
-	//闁兼眹鍎扮粭澶愬及閻モ偓min閺夆晜绋撻埢�???,闁瑰灚鎸哥€垫﹢寮甸�?顒勫礈�?�ュ?妗ㄩ柣銊ュⅰz妤犵偞濞�???�???
+	//��寥��桃痍瞉嗆��Ｗ�min�箏����餃嚙???,���乒�恬飾撖桃�?憿蝷?嫘?憒����乒z憒斤��嚙???嚙???
 	if(coord[1] != 0)
 	{
 		gather_halo_xz <<< Grid, Block, 0, stream >>>(block_info->d_tyy, block_info->halo_Tyy_back_bottom_pack, tran, halo_part);
 		gather_halo_xz <<< Grid, Block, 0, stream >>>(block_info->d_ss, block_info->halo_ss_back_bottom_pack, tran, halo_part);
 	}
-	//闁兼眹鍎扮粭澶愬及閻モ偓max閺夆晜绋撻埢濂告晬鐏炴儳鈪甸柛鏍ф噺濞撳爼宕ユ惔銊︽�?�闁汇劌�???妤犵偞濞�???�???
+	//��寥��桃痍瞉嗆��Ｗ�max�箏����餃瞈��祇��游�芰����箸��喟摰��儭賬?�瘙�嚙???憒斤��嚙???嚙???
 	if(coord[1] != Ymax - 1)
 	{
 		gather_halo_xz <<< Grid, Block, 0, stream >>>(block_info->d_tyz, block_info->halo_Tyz_front_bottom_pack, nyt - 2, halo_part);
 		gather_halo_xz <<< Grid, Block, 0, stream >>>(block_info->d_txy, block_info->halo_Txy_front_bottom_pack, nyt - 2, halo_part);
 	}
 
-	//闁瑰灚鎸哥€垫Χz妤犵偞濞�???浼存儍閸曨剚娈堕柟鐧告嫹
+	//���乒�屋囫憒斤��嚙???瘚澆���典�憡���姘
 	Block.x = 1;
 	Block.y = 16;
 	Block.z = 8;
 	Grid.x = 1;
 	Grid.y = (local_y + Block.y - 1)/ Block.y;
 	Grid.z = (local_z + Block.z - 1)/ Block.z;
-	//闁兼眹鍎扮粭澶愬及椤栨稒浠榅min闁汇劌�??换妯肩矙鐎ｅ墎绀夐柟�???尭鐎垫﹢寮甸�?顒€顔忛敃浣虹彾闁汇劌澧?妤犵偞濞�???�???
+	//��寥��桃痍瞉嗆�中�函�瘚�min���蕭??�Ｗ旬�拍���憓�憭�嚙???撠剝��恬飾撖桃�?憿憿��童�孵蝨���儒?憒斤��嚙???嚙???
 	if(coord[0] != 0){
 		gather_halo_yz <<< Grid, Block, 0, stream >>>(block_info->d_txx, block_info->halo_Txx_left_bottom_pack, tran, halo_part);
 		gather_halo_yz <<< Grid, Block, 0, stream >>>(block_info->d_ss, block_info->halo_ss_left_bottom_pack, tran, halo_part);
 	}
-	//闁兼眹鍎扮粭澶愬及椤栨稒浠榅max闁汇劌�??换妯肩矙鐎ｅ墎绀夐柟�???尭鐎垫﹢寮甸�?顒勫矗鐎圭姷鐝堕柣銊ュⅱz妤犵偞濞�???�???
+	//��寥��桃痍瞉嗆�中�函�瘚�max���蕭??�Ｗ旬�拍���憓�憭�嚙???撠剝��恬飾撖桃�?憿���剖孚������乒z憒斤��嚙???嚙???
 	if(coord[0] != Xmax - 1){
 		gather_halo_yz <<< Grid, Block, 0, stream >>>(block_info->d_txy, block_info->halo_Txy_right_bottom_pack, nxt - 2, halo_part);
 		gather_halo_yz <<< Grid, Block, 0, stream >>>(block_info->d_txz, block_info->halo_Txz_right_bottom_pack, nxt - 2, halo_part);
 	}
 	
-	//闁瑰灚鎸哥€垫Φy妤犵偞濞�???浼存儍閸曨剚娈堕柟璇″櫙缁辨繈寮甸埀顒佺▔鐎ｎ喗�???
+	//���乒�屋尖憒斤��嚙???瘚澆���典�憡����單�蝻儘蝜祚�詨�憿蝶��嚚�嚙???
 	Block.x = 16;
 	Block.y = 8;
 	Block.z = 1;
@@ -1422,7 +1422,7 @@ void Unpack_haloVtop(int halo_part, int *coord, blockInfo *block_info, int nxt, 
 	Grid.y = (local_y + Block.y - 1)/ Block.y;
 	Grid.z = 1;
 
-	//闁兼眹鍎扮粭澶愬及閻ョ穲ax閺夆晜绋撻埢鍏肩▔閺冣偓濡茬珦alo 0  閻犱緤绱曢悾�???
+	//��寥��桃痍瞉嗆��抒府ax�箏����餃�����瞈∟�地lo 0  �餌蝺斤跼�Ｘ嚙???
 	if(coord[2] != Zmax - 1 && halo_part == 2){	
 		scatter_halo_xy<<< Grid, Block, 0, stream >>>(block_info->d_vux, block_info->halo_Vux_down_recv, nzt - 1, halo_part);
 		scatter_halo_xy<<< Grid, Block, 0, stream >>>(block_info->d_vuy, block_info->halo_Vuy_down_recv, nzt - 1, halo_part);
@@ -1434,13 +1434,13 @@ void Unpack_haloVtop(int halo_part, int *coord, blockInfo *block_info, int nxt, 
 	Grid.x = (local_x + Block.x - 1)/ Block.x;
 	Grid.y = 1;
 	Grid.z = (local_z + Block.z - 1)/ Block.z;
-	//闁兼眹鍎扮粭澶愬及閻モ偓min閺夆晜绋撻埢�???
+	//��寥��桃痍瞉嗆��Ｗ�min�箏����餃嚙???
 	if(coord[1] != 0)
 	{
 		scatter_halo_xz <<< Grid, Block, 0, stream >>>(block_info->d_vuy, block_info->halo_Vuy_front_top_recv, tran - 1, halo_part);
 		scatter_halo_xz <<< Grid, Block, 0, stream >>>(block_info->d_vwy, block_info->halo_Vwy_front_top_recv, tran - 1, halo_part);
 	}
-	//闁兼眹鍎扮粭澶愬及閻モ偓max閺夆晜绋撻埢�???
+	//��寥��桃痍瞉嗆��Ｗ�max�箏����餃嚙???
 	if(coord[1] != Ymax - 1)
 	{
 		scatter_halo_xz <<< Grid, Block, 0, stream >>>(block_info->d_vux, block_info->halo_Vux_back_top_recv, nyt - 1, halo_part);
@@ -1480,13 +1480,13 @@ void Unpack_haloVmid(int halo_part, int *coord, blockInfo *block_info, int nxt, 
 	Grid.x = (local_x + Block.x - 1)/ Block.x;
 	Grid.y = 1;
 	Grid.z = (local_z + Block.z - 1)/ Block.z;
-	//闁兼眹鍎扮粭澶愬及閻モ偓min閺夆晜绋撻埢�???
+	//��寥��桃痍瞉嗆��Ｗ�min�箏����餃嚙???
 	if(coord[1] != 0)
 	{
 		scatter_halo_xz <<< Grid, Block, 0, stream >>>(block_info->d_vuy, block_info->halo_Vuy_front_mid_recv, tran - 1, halo_part);
 		scatter_halo_xz <<< Grid, Block, 0, stream >>>(block_info->d_vwy, block_info->halo_Vwy_front_mid_recv, tran - 1, halo_part);
 	}
-	//闁兼眹鍎扮粭澶愬及閻モ偓max閺夆晜绋撻埢�???
+	//��寥��桃痍瞉嗆��Ｗ�max�箏����餃嚙???
 	if(coord[1] != Ymax - 1)
 	{
 		scatter_halo_xz <<< Grid, Block, 0, stream >>>(block_info->d_vux, block_info->halo_Vux_back_mid_recv, nyt - 1, halo_part);
@@ -1525,13 +1525,13 @@ void Unpack_haloVbottom(int halo_part, int *coord, blockInfo *block_info, int nx
 	Grid.x = (local_x + Block.x - 1)/ Block.x;
 	Grid.y = 1;
 	Grid.z = (local_z + Block.z - 1)/ Block.z;
-	//闁兼眹鍎扮粭澶愬及閻モ偓min閺夆晜绋撻埢�???
+	//��寥��桃痍瞉嗆��Ｗ�min�箏����餃嚙???
 	if(coord[1] != 0)
 	{
 		scatter_halo_xz <<< Grid, Block, 0, stream >>>(block_info->d_vuy, block_info->halo_Vuy_front_bottom_recv, tran - 1, halo_part);
 		scatter_halo_xz <<< Grid, Block, 0, stream >>>(block_info->d_vwy, block_info->halo_Vwy_front_bottom_recv, tran - 1, halo_part);
 	}
-	//闁兼眹鍎扮粭澶愬及閻モ偓max閺夆晜绋撻埢�???
+	//��寥��桃痍瞉嗆��Ｗ�max�箏����餃嚙???
 	if(coord[1] != Ymax - 1)
 	{
 		scatter_halo_xz <<< Grid, Block, 0, stream >>>(block_info->d_vux, block_info->halo_Vux_back_bottom_recv, nyt - 1, halo_part);
@@ -1580,7 +1580,7 @@ void Unpack_haloTtop(int halo_part, int *coord, blockInfo *block_info, int nxt, 
 	Grid.x = (local_x + Block.x - 1)/ Block.x;
 	Grid.y = (local_y + Block.y - 1)/ Block.y;
 	Grid.z = 1;
-	//闁兼眹鍎扮粭澶愬及閻ョ穲ax閺夆晜绋撻埢鍏肩▔閺冣偓濡茬珦alo 0  閻犱緤绱曢悾�???
+	//��寥��桃痍瞉嗆��抒府ax�箏����餃�����瞈∟�地lo 0  �餌蝺斤跼�Ｘ嚙???
 	if(coord[2] != Zmax - 1 && halo_part == 2){	
 		scatter_halo_xy<<< Grid, Block, 0, stream >>>(block_info->d_tzz, block_info->halo_Tzz_down_recv, nzt - 1, halo_part);
 		scatter_halo_xy<<< Grid, Block, 0, stream >>>(block_info->d_ss, block_info->halo_ss_down_recv,  nzt - 1, halo_part);
@@ -1592,13 +1592,13 @@ void Unpack_haloTtop(int halo_part, int *coord, blockInfo *block_info, int nxt, 
 	Grid.x = (local_x + Block.x - 1)/ Block.x;
 	Grid.y = 1;
 	Grid.z = (local_z + Block.z - 1)/ Block.z;
-	//闁兼眹鍎扮粭澶愬及閻モ偓min閺夆晜绋撻埢�???
+	//��寥��桃痍瞉嗆��Ｗ�min�箏����餃嚙???
 	if(coord[1] != 0)
 	{
 		scatter_halo_xz <<< Grid, Block, 0, stream >>>(block_info->d_tyz, block_info->halo_Tyz_front_top_recv, tran - 1, halo_part);
 		scatter_halo_xz <<< Grid, Block, 0, stream >>>(block_info->d_txy, block_info->halo_Txy_front_top_recv, tran - 1, halo_part);
 	}
-	//闁兼眹鍎扮粭澶愬及閻モ偓max閺夆晜绋撻埢�???
+	//��寥��桃痍瞉嗆��Ｗ�max�箏����餃嚙???
 	if(coord[1] != Ymax - 1)
 	{
 		scatter_halo_xz <<< Grid, Block, 0, stream >>>(block_info->d_tyy, block_info->halo_Tyy_back_top_recv, nyt - 1, halo_part);
@@ -1637,13 +1637,13 @@ void Unpack_haloTmid(int halo_part, int *coord, blockInfo *block_info, int nxt, 
 	Grid.x = (local_x + Block.x - 1)/ Block.x;
 	Grid.y = 1;
 	Grid.z = (local_z + Block.z - 1)/ Block.z;
-	//闁兼眹鍎扮粭澶愬及閻モ偓min閺夆晜绋撻埢�???
+	//��寥��桃痍瞉嗆��Ｗ�min�箏����餃嚙???
 	if(coord[1] != 0)
 	{
 		scatter_halo_xz <<< Grid, Block, 0, stream >>>(block_info->d_tyz, block_info->halo_Tyz_front_mid_recv, tran - 1, halo_part);
 		scatter_halo_xz <<< Grid, Block, 0, stream >>>(block_info->d_txy, block_info->halo_Txy_front_mid_recv, tran - 1, halo_part);
 	}
-	//闁兼眹鍎扮粭澶愬及閻モ偓max閺夆晜绋撻埢�???
+	//��寥��桃痍瞉嗆��Ｗ�max�箏����餃嚙???
 	if(coord[1] != Ymax - 1)
 	{
 		scatter_halo_xz <<< Grid, Block, 0, stream >>>(block_info->d_tyy, block_info->halo_Tyy_back_mid_recv, nyt - 1, halo_part);
@@ -1683,13 +1683,13 @@ void Unpack_haloTbottom(int halo_part, int *coord, blockInfo *block_info, int nx
 	Grid.x = (local_x + Block.x - 1)/ Block.x;
 	Grid.y = 1;
 	Grid.z = (local_z + Block.z - 1)/ Block.z;
-	//闁兼眹鍎扮粭澶愬及閻モ偓min閺夆晜绋撻埢�???
+	//��寥��桃痍瞉嗆��Ｗ�min�箏����餃嚙???
 	if(coord[1] != 0)
 	{
 		scatter_halo_xz <<< Grid, Block, 0, stream >>>(block_info->d_tyz, block_info->halo_Tyz_front_bottom_recv, tran - 1, halo_part);
 		scatter_halo_xz <<< Grid, Block, 0, stream >>>(block_info->d_txy, block_info->halo_Txy_front_bottom_recv, tran - 1, halo_part);
 	}
-	//闁兼眹鍎扮粭澶愬及閻モ偓max閺夆晜绋撻埢�???
+	//��寥��桃痍瞉嗆��Ｗ�max�箏����餃嚙???
 	if(coord[1] != Ymax - 1)
 	{
 		scatter_halo_xz <<< Grid, Block, 0, stream >>>(block_info->d_tyy, block_info->halo_Tyy_back_bottom_recv, nyt - 1, halo_part);
@@ -1892,7 +1892,7 @@ void callCUDAKernel(blockInfo *parameter, int nxt_pro, int nyt_pro, int nzt_pro,
 	int it = 0;
 	float tt = it * DT;
 	float I_sou;
-	//闁告梻濮撮崣鍡�5�7珶閻�?牏鐖?
+	//��璇餅耨�桀提�⊥�5�7�園璆?��?
 	if(coord[0] == 1 && coord[1] == 1 && coord[2] == 0){
 		printf("it=%d\n", it);
 		I_sou = -(1 - 2 * PI * PI * F0 * F0 * (tt - T0) * (tt - T0)) * exp(-PI * PI * F0 * F0 * (tt - T0) * (tt - T0));
@@ -2060,7 +2060,7 @@ void callCUDAKernel(blockInfo *parameter, int nxt_pro, int nyt_pro, int nzt_pro,
 		{
 			printf("it=%d\n", it);
 		}		
-		//闁告梻濞€濞撳灝鈹冮敓锟?
+		//��璇餅��祆��喟��孵��?
 		tt = it * DT;
 		if(coord[0] == 1 && coord[1] == 1 && coord[2] == 0){
 			if (it % MM == 0)
